@@ -1,0 +1,92 @@
+[
+  {
+    "field": {
+      "ta": "ஆடை மற்றும் தையல்",
+      "en": "Garments and Tailoring"
+    },
+    "roles": {
+      "ta": "தையற்காரர், பூட்டிக் உதவியாளர், ஆடை மாற்றம்",
+      "en": "Tailor, boutique assistant, alterations"
+    },
+    "skillsNeeded": {
+      "ta": "அளவு எடுத்தல், தையல், வெட்டுதல்",
+      "en": "Measuring, stitching, cutting"
+    },
+    "courseId": "tailor"
+  },
+  {
+    "field": {
+      "ta": "அழகு மற்றும் நலவாழ்வு",
+      "en": "Beauty and Wellness"
+    },
+    "roles": {
+      "ta": "அழகுக்கலை நிபுணர், சிகை அலங்காரர், சலூன் உதவியாளர்",
+      "en": "Beautician, hair stylist, salon assistant"
+    },
+    "skillsNeeded": {
+      "ta": "சருமம், முடி, ஒப்பனை, சுகாதாரம்",
+      "en": "Skin, hair, makeup, hygiene"
+    },
+    "courseId": "beauty"
+  },
+  {
+    "field": {
+      "ta": "கணக்கு மற்றும் நிதி",
+      "en": "Accounts and Finance"
+    },
+    "roles": {
+      "ta": "கணக்கு உதவியாளர், பில்லிங், ஜிஎஸ்டி தரவு பதிவு",
+      "en": "Accounts assistant, billing, GST data entry"
+    },
+    "skillsNeeded": {
+      "ta": "டேலி, எக்செல், கவனம்",
+      "en": "Tally, Excel, attention to detail"
+    },
+    "courseId": "tally"
+  },
+  {
+    "field": {
+      "ta": "கணினி மற்றும் அலுவலகப் பணி",
+      "en": "IT and Office Work"
+    },
+    "roles": {
+      "ta": "தரவு பதிவாளர், அலுவலக உதவியாளர், இளநிலை நிரலாளர்",
+      "en": "Data entry operator, office assistant, junior programmer"
+    },
+    "skillsNeeded": {
+      "ta": "தட்டச்சு, எம்எஸ் ஆபிஸ், பைதான்",
+      "en": "Typing, MS Office, Python"
+    },
+    "courseId": "digital"
+  },
+  {
+    "field": {
+      "ta": "வாடிக்கையாளர் சேவை மற்றும் சில்லறை வணிகம்",
+      "en": "Customer Service and Retail"
+    },
+    "roles": {
+      "ta": "வரவேற்பாளர், அழைப்பு மைய உதவி, கடை உதவியாளர்",
+      "en": "Front desk, call-centre support, shop assistant"
+    },
+    "skillsNeeded": {
+      "ta": "பேசும் ஆங்கிலம், பொறுமை, தமிழ்",
+      "en": "Spoken English, patience, Tamil"
+    },
+    "courseId": "english"
+  },
+  {
+    "field": {
+      "ta": "சுயதொழில்",
+      "en": "Self-employment"
+    },
+    "roles": {
+      "ta": "சிறு கடை, வீட்டு உணவு, கைவினை, ஆன்லைன் விற்பனை",
+      "en": "Small shop, home food, handicrafts, online selling"
+    },
+    "skillsNeeded": {
+      "ta": "திட்டமிடல், சேமிப்பு, சந்தைப்படுத்தல்",
+      "en": "Planning, saving, marketing"
+    },
+    "courseId": "entre"
+  }
+]

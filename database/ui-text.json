@@ -1,0 +1,574 @@
+{
+  "tag": {
+    "ta": "உங்கள் வேகத்தில், தமிழிலும் ஆங்கிலத்திலும் கற்கலாம்",
+    "en": "Learn at your own pace, in Tamil and English"
+  },
+  "nHome": {
+    "ta": "முகப்பு",
+    "en": "Home"
+  },
+  "nMy": {
+    "ta": "என் படிப்புகள்",
+    "en": "My Courses"
+  },
+  "nProfile": {
+    "ta": "சுயவிவரம்",
+    "en": "Profile"
+  },
+  "welcome": {
+    "ta": "கல்விக்கு வரவேற்கிறோம்",
+    "en": "Welcome to KALVI"
+  },
+  "welcomeSub": {
+    "ta": "திருநர் சமூகத்திற்கான இலவசக் கற்றல் தளம். உங்களைப் பற்றி சிறிது சொல்லுங்கள். இதைச் சேமித்து, நீங்கள் எப்போது வந்தாலும் விட்ட இடத்திலிருந்து தொடர உதவுவோம்.",
+    "en": "A free learning space for the transgender community. Tell us a little about you. We save it so you can pick up where you left off."
+  },
+  "editTitle": {
+    "ta": "என் விவரங்களை மாற்று",
+    "en": "Edit my details"
+  },
+  "fName": {
+    "ta": "பெயர்",
+    "en": "Name"
+  },
+  "fAge": {
+    "ta": "வயது",
+    "en": "Age"
+  },
+  "fGender": {
+    "ta": "பாலின அடையாளம்",
+    "en": "Gender identity"
+  },
+  "fEmail": {
+    "ta": "மின்னஞ்சல் (இருந்தால்)",
+    "en": "Email (if you have one)"
+  },
+  "fAadhaar": {
+    "ta": "ஆதார் எண் (விருப்பம்)",
+    "en": "Aadhaar number (optional)"
+  },
+  "fPhone": {
+    "ta": "தொலைபேசி எண்",
+    "en": "Phone number"
+  },
+  "fEdu": {
+    "ta": "ஏற்கனவே முடித்த வகுப்பு",
+    "en": "Class already completed"
+  },
+  "select": {
+    "ta": "தேர்ந்தெடுக்கவும்",
+    "en": "Select"
+  },
+  "saveGo": {
+    "ta": "சேமித்துத் தொடர்க",
+    "en": "Save and continue"
+  },
+  "saveOnly": {
+    "ta": "சேமி",
+    "en": "Save"
+  },
+  "privacy": {
+    "ta": "உங்கள் விவரங்கள் இந்தச் சாதனத்தில் மட்டுமே சேமிக்கப்படும். ஆதார் எண் தர வேண்டியதில்லை; தந்தால் மறைத்தே காட்டப்படும்.",
+    "en": "Your details stay on this device only. You do not have to give Aadhaar. If you do, it is always shown hidden."
+  },
+  "eName": {
+    "ta": "பெயரை உள்ளிடவும்.",
+    "en": "Please enter your name."
+  },
+  "eAge": {
+    "ta": "10 முதல் 99 வரை வயதை உள்ளிடவும்.",
+    "en": "Enter an age from 10 to 99."
+  },
+  "ePhone": {
+    "ta": "10 இலக்க தொலைபேசி எண்ணை உள்ளிடவும்.",
+    "en": "Enter a 10-digit phone number."
+  },
+  "eAadhaar": {
+    "ta": "ஆதார் எண் 12 இலக்கங்கள் இருக்க வேண்டும்.",
+    "en": "Aadhaar must have 12 digits."
+  },
+  "eEmail": {
+    "ta": "மின்னஞ்சலைச் சரிபார்க்கவும்.",
+    "en": "Please check the email address."
+  },
+  "eEdu": {
+    "ta": "முடித்த வகுப்பைத் தேர்ந்தெடுக்கவும்.",
+    "en": "Please choose the class you completed."
+  },
+  "hi": {
+    "ta": "வணக்கம்",
+    "en": "Vanakkam"
+  },
+  "hiSub": {
+    "ta": "இன்று என்ன கற்கலாம்?",
+    "en": "What would you like to learn today?"
+  },
+  "tCourses": {
+    "ta": "படிப்புகள்",
+    "en": "Courses"
+  },
+  "tJobs": {
+    "ta": "வேலைகள்",
+    "en": "Jobs"
+  },
+  "cont": {
+    "ta": "தொடர்ந்து கற்க",
+    "en": "Continue learning"
+  },
+  "resume": {
+    "ta": "தொடர்க",
+    "en": "Resume"
+  },
+  "gBoard": {
+    "ta": "தமிழ்நாடு மாநிலக் கல்வி வாரியம்",
+    "en": "Tamil Nadu State Board"
+  },
+  "gBoardSub": {
+    "ta": "10, 11, 12ஆம் வகுப்புப் பாடங்கள். AI துணையுடன் படிக்கவும், ஒவ்வொரு பாடத்துக்கும் வினாடி வினா உண்டு.",
+    "en": "Class 10, 11 and 12 subjects. Study with AI help, with a quiz for every subject."
+  },
+  "gSkills": {
+    "ta": "வேலைக்கான திறன்கள்",
+    "en": "Skills for work"
+  },
+  "gSkillsSub": {
+    "ta": "தையல், அழகுக்கலை, கணக்கு, கணினி, ஆங்கிலம் மற்றும் தொழில் தொடங்கும் அடிப்படைகள்.",
+    "en": "Tailoring, beauty, accounts, computers, English and starting a business."
+  },
+  "class": {
+    "ta": "வகுப்பு",
+    "en": "Class"
+  },
+  "lessonsW": {
+    "ta": "பாடங்கள்",
+    "en": "lessons"
+  },
+  "completed": {
+    "ta": "முடித்தது",
+    "en": "Completed"
+  },
+  "notStarted": {
+    "ta": "தொடங்கவில்லை",
+    "en": "Not started"
+  },
+  "official": {
+    "ta": "அதிகாரப்பூர்வப் பாடநூல்கள்",
+    "en": "Official textbooks"
+  },
+  "aiNote": {
+    "ta": "இந்தப் பாடங்கள் AI எழுதிய படிப்புத் துணை. இவை அதிகாரப்பூர்வப் பாடநூல் அல்ல. எப்போதும் உங்கள் பாடநூலுடன் ஒப்பிடுங்கள்.",
+    "en": "These lessons are AI-written study help. They are not the official textbook. Always check against your textbook."
+  },
+  "back": {
+    "ta": "பின்",
+    "en": "Back"
+  },
+  "course": {
+    "ta": "படிப்பு",
+    "en": "Course"
+  },
+  "progress": {
+    "ta": "உங்கள் முன்னேற்றம்",
+    "en": "Your progress"
+  },
+  "loadingUnits": {
+    "ta": "பாடப்பகுதிகளை ஏற்றுகிறது…",
+    "en": "Loading chapters…"
+  },
+  "unitsFail": {
+    "ta": "பாடப்பகுதிகளை ஏற்ற முடியவில்லை. கீழே முழுப் பாட மேலோட்டம் உள்ளது.",
+    "en": "Could not load chapters. A full subject overview is below instead."
+  },
+  "retry": {
+    "ta": "மீண்டும் முயல்க",
+    "en": "Try again"
+  },
+  "overview": {
+    "ta": "முழுப் பாட மேலோட்டம்",
+    "en": "Full subject overview"
+  },
+  "finalQuiz": {
+    "ta": "இறுதி வினாடி வினா",
+    "en": "Final quiz"
+  },
+  "quizLocked": {
+    "ta": "எல்லாப் பாடங்களையும் முடித்தால் வினாடி வினா திறக்கும்.",
+    "en": "Finish all lessons to unlock the quiz."
+  },
+  "quizReady": {
+    "ta": "தயார்! 60% அல்லது அதற்கு மேல் பெற்றால் சான்றிதழ் கிடைக்கும்.",
+    "en": "Ready! Score 60% or more to earn your certificate."
+  },
+  "startQuiz": {
+    "ta": "வினாடி வினா தொடங்கு",
+    "en": "Start quiz"
+  },
+  "certEarned": {
+    "ta": "சான்றிதழ் பெற்றுள்ளீர்கள்",
+    "en": "Certificate earned"
+  },
+  "viewCert": {
+    "ta": "சான்றிதழைக் காண்",
+    "en": "View certificate"
+  },
+  "listen": {
+    "ta": "கேளுங்கள்",
+    "en": "Listen"
+  },
+  "askHelper": {
+    "ta": "உதவியாளரிடம் கேள்",
+    "en": "Ask the helper"
+  },
+  "markDone": {
+    "ta": "பாடம் முடிந்தது",
+    "en": "Mark lesson complete"
+  },
+  "lessonDone": {
+    "ta": "பாடம் முடிந்தது!",
+    "en": "Lesson complete!"
+  },
+  "writing": {
+    "ta": "பாடம் தயாராகிறது…",
+    "en": "Preparing your lesson…"
+  },
+  "stop": {
+    "ta": "நிறுத்து",
+    "en": "Stop"
+  },
+  "qOf": {
+    "ta": "கேள்வி",
+    "en": "Question"
+  },
+  "next": {
+    "ta": "அடுத்தது",
+    "en": "Next"
+  },
+  "seeResult": {
+    "ta": "முடிவைப் பார்",
+    "en": "See result"
+  },
+  "right": {
+    "ta": "சரி!",
+    "en": "Correct!"
+  },
+  "wrong": {
+    "ta": "சரியான விடை குறிக்கப்பட்டுள்ளது.",
+    "en": "The correct answer is highlighted."
+  },
+  "quizLoading": {
+    "ta": "கேள்விகளைத் தயாரிக்கிறது…",
+    "en": "Preparing your questions…"
+  },
+  "quizFail": {
+    "ta": "கேள்விகளை உருவாக்க முடியவில்லை.",
+    "en": "Could not prepare the questions."
+  },
+  "score": {
+    "ta": "மதிப்பெண்",
+    "en": "Score"
+  },
+  "passed": {
+    "ta": "வாழ்த்துகள்! தேர்ச்சி பெற்றீர்கள்.",
+    "en": "Congratulations! You passed."
+  },
+  "failed": {
+    "ta": "இன்னும் சிறிது படித்து மீண்டும் முயலுங்கள். 60% தேவை.",
+    "en": "Study a little more and try again. You need 60%."
+  },
+  "again": {
+    "ta": "மீண்டும் எழுது",
+    "en": "Take quiz again"
+  },
+  "toCourse": {
+    "ta": "படிப்புக்குத் திரும்பு",
+    "en": "Back to course"
+  },
+  "certTitle": {
+    "ta": "நிறைவுச் சான்றிதழ்",
+    "en": "Certificate of Completion"
+  },
+  "certThat": {
+    "ta": "இதன்மூலம் சான்றளிக்கப்படுகிறது",
+    "en": "This is to certify that"
+  },
+  "certDid": {
+    "ta": "வெற்றிகரமாக முடித்தவர்",
+    "en": "has successfully completed"
+  },
+  "certNote": {
+    "ta": "இது கல்வி தளத்தின் நிறைவுச் சான்று. அரசு வழங்கும் சான்றிதழ் அல்ல.",
+    "en": "This is a KALVI learning completion proof. It is not a government certificate."
+  },
+  "saveImg": {
+    "ta": "படமாகச் சேமி",
+    "en": "Save as image"
+  },
+  "date": {
+    "ta": "தேதி",
+    "en": "Date"
+  },
+  "certId": {
+    "ta": "சான்று எண்",
+    "en": "Certificate no."
+  },
+  "savedOk": {
+    "ta": "சேமிக்கப்பட்டது",
+    "en": "Saved"
+  },
+  "myEmpty": {
+    "ta": "இன்னும் எந்தப் படிப்பையும் தொடங்கவில்லை. முகப்புப் பக்கத்தில் ஒன்றைத் தேர்ந்தெடுங்கள்.",
+    "en": "You have not started a course yet. Pick one on the Home page."
+  },
+  "goHome": {
+    "ta": "முகப்புக்குச் செல்",
+    "en": "Go to Home"
+  },
+  "inProgress": {
+    "ta": "நடப்பவை",
+    "en": "In progress"
+  },
+  "doneList": {
+    "ta": "முடித்தவை",
+    "en": "Completed"
+  },
+  "pAbout": {
+    "ta": "என்னைப் பற்றி",
+    "en": "About me"
+  },
+  "pDetails": {
+    "ta": "என் விவரங்கள்",
+    "en": "My details"
+  },
+  "pCourses": {
+    "ta": "என் படிப்புகள்",
+    "en": "My courses"
+  },
+  "aboutHint": {
+    "ta": "உங்கள் இலக்குகள், விருப்பங்கள், கனவுகளைச் சில வரிகளில் எழுதுங்கள்.",
+    "en": "Write a few lines about your goals, interests and dreams."
+  },
+  "stats": {
+    "ta": "தொடங்கியவை",
+    "en": "started"
+  },
+  "statsDone": {
+    "ta": "முடித்தவை",
+    "en": "completed"
+  },
+  "statsCert": {
+    "ta": "சான்றிதழ்கள்",
+    "en": "certificates"
+  },
+  "edit": {
+    "ta": "மாற்று",
+    "en": "Edit"
+  },
+  "clearAll": {
+    "ta": "இந்தச் சாதனத்திலிருந்து என் தகவலை நீக்கு",
+    "en": "Remove my data from this device"
+  },
+  "clearSure": {
+    "ta": "உறுதியாக நீக்கவா? முன்னேற்றமும் சான்றிதழ்களும் அழியும்.",
+    "en": "Remove for sure? Progress and certificates will be deleted."
+  },
+  "yesRemove": {
+    "ta": "ஆம், நீக்கு",
+    "en": "Yes, remove"
+  },
+  "cancel": {
+    "ta": "வேண்டாம்",
+    "en": "Cancel"
+  },
+  "maskedNote": {
+    "ta": "ஆதார் மறைக்கப்பட்டுள்ளது",
+    "en": "Aadhaar is hidden"
+  },
+  "none": {
+    "ta": "கொடுக்கவில்லை",
+    "en": "Not given"
+  },
+  "jobsTitle": {
+    "ta": "உங்கள் திறன்களுக்கு ஏற்ற வேலைகள்",
+    "en": "Work that fits your skills"
+  },
+  "jobsSub": {
+    "ta": "உங்களுக்குத் தெரிந்த திறன்களைத் தேர்ந்தெடுங்கள். AI உங்களுக்குப் பொருந்தும் வேலைகளையும் துறைகளையும் ஆராயும்.",
+    "en": "Choose the skills you already know. The AI will study them and suggest jobs and fields that fit you."
+  },
+  "skillsKnown": {
+    "ta": "எனக்குத் தெரிந்த திறன்கள்",
+    "en": "Skills I know"
+  },
+  "addSkill": {
+    "ta": "வேறு திறன் சேர்",
+    "en": "Add another skill"
+  },
+  "addBtn": {
+    "ta": "சேர்",
+    "en": "Add"
+  },
+  "lookFor": {
+    "ta": "நான் தேடுவது",
+    "en": "I am looking for"
+  },
+  "wJob": {
+    "ta": "வேலை",
+    "en": "A job"
+  },
+  "wSelf": {
+    "ta": "சுயதொழில்",
+    "en": "Self-employment"
+  },
+  "wEither": {
+    "ta": "இரண்டும்",
+    "en": "Either"
+  },
+  "place": {
+    "ta": "ஊர் / மாவட்டம் (விருப்பம்)",
+    "en": "Town or district (optional)"
+  },
+  "analyse": {
+    "ta": "என் திறன்களை ஆராய்",
+    "en": "Analyse my skills"
+  },
+  "analysing": {
+    "ta": "ஆராய்கிறது…",
+    "en": "Analysing…"
+  },
+  "needSkill": {
+    "ta": "குறைந்தது ஒரு திறனைத் தேர்ந்தெடுங்கள்.",
+    "en": "Pick at least one skill."
+  },
+  "fromCerts": {
+    "ta": "உங்கள் சான்றிதழ்களிலிருந்து",
+    "en": "From your certificates"
+  },
+  "matches": {
+    "ta": "உங்களுக்குப் பொருந்துபவை",
+    "en": "Good matches for you"
+  },
+  "fitHigh": {
+    "ta": "மிகப் பொருத்தம்",
+    "en": "Strong fit"
+  },
+  "fitMed": {
+    "ta": "பொருத்தம்",
+    "en": "Good fit"
+  },
+  "nextSteps": {
+    "ta": "அடுத்த படிகள்",
+    "en": "Next steps"
+  },
+  "learnNext": {
+    "ta": "அடுத்து கற்கலாம்",
+    "en": "Learn next"
+  },
+  "jobsNote": {
+    "ta": "இவை உங்கள் திறன்களுக்கேற்ற வழிகாட்டல்கள். காலியிடங்கள் அல்ல.",
+    "en": "These are career guides based on your skills. They are not live vacancies."
+  },
+  "explore": {
+    "ta": "திறன்களும் துறைகளும்",
+    "en": "Skills and fields to explore"
+  },
+  "rolesW": {
+    "ta": "வேலைகள்",
+    "en": "Roles"
+  },
+  "skillsW": {
+    "ta": "தேவையான திறன்கள்",
+    "en": "Skills needed"
+  },
+  "takeW": {
+    "ta": "KALVI படிப்பு",
+    "en": "KALVI course"
+  },
+  "support": {
+    "ta": "திருநர்களுக்கான நலத்திட்டங்கள், அடையாள அட்டை, பயிற்சித் திட்டங்கள் பற்றி உங்கள் மாவட்ட சமூக நலத்துறை அலுவலகத்தில் கேளுங்கள்.",
+    "en": "Ask your district Social Welfare office about welfare schemes, ID cards and training programmes for transgender persons."
+  },
+  "helper": {
+    "ta": "கல்வி உதவியாளர்",
+    "en": "KALVI Helper"
+  },
+  "helperShort": {
+    "ta": "உதவி",
+    "en": "Help"
+  },
+  "typeHere": {
+    "ta": "உங்கள் கேள்வியை எழுதுங்கள்…",
+    "en": "Type your question…"
+  },
+  "sendW": {
+    "ta": "அனுப்பு",
+    "en": "Send"
+  },
+  "micOn": {
+    "ta": "பேசுங்கள்",
+    "en": "Speak"
+  },
+  "thinking": {
+    "ta": "யோசிக்கிறேன்…",
+    "en": "Thinking…"
+  },
+  "s1": {
+    "ta": "எப்படித் தொடங்குவது?",
+    "en": "How do I start?"
+  },
+  "s2": {
+    "ta": "இந்தப் பாடத்தை எளிதாக விளக்கு",
+    "en": "Explain this lesson simply"
+  },
+  "s3": {
+    "ta": "எனக்கு எந்த வேலை பொருந்தும்?",
+    "en": "Which job suits me?"
+  },
+  "s4": {
+    "ta": "ஆங்கிலப் பேச்சுப் பயிற்சி செய்யலாமா?",
+    "en": "Can we practise spoken English?"
+  },
+  "hello": {
+    "ta": "வணக்கம்! நான் கல்வி உதவியாளர். படிப்பைத் தேர்ந்தெடுக்க, பாடத்தைப் புரிந்துகொள்ள, வினாடி வினாவுக்குத் தயாராக, வேலை வழிகாட்டலுக்கு உதவுவேன். தமிழிலோ ஆங்கிலத்திலோ கேளுங்கள்; எழுதியும் பேசியும் கேட்கலாம்.",
+    "en": "Hello! I am the KALVI Helper. I can help you pick a course, understand a lesson, get ready for a quiz and find work that fits you. Ask in Tamil or English, by typing or by voice."
+  },
+  "helperOff": {
+    "ta": "AI உதவியாளர் இந்தப் பக்கத்தில் கிடைக்கவில்லை. நீங்கள் ஏற்கனவே திறந்த பாடங்களையும் வினாடி வினாக்களையும் தொடர்ந்து பயன்படுத்தலாம்.",
+    "en": "The AI helper is not available on this page. You can still use lessons and quizzes you have already opened."
+  },
+  "errOff": {
+    "ta": "AI இங்கே அனுமதிக்கப்படவில்லை. அனுமதி கேட்கும்போது ஒப்புக்கொண்டு மீண்டும் முயலுங்கள்.",
+    "en": "AI is not allowed here yet. Allow it when asked, then try again."
+  },
+  "errRate": {
+    "ta": "கோரிக்கைகள் அதிகம். சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.",
+    "en": "Too many requests. Please wait a little and try again."
+  },
+  "errGen": {
+    "ta": "ஏதோ தவறு நடந்தது. மீண்டும் முயலுங்கள்.",
+    "en": "Something went wrong. Please try again."
+  },
+  "noTaVoice": {
+    "ta": "இந்தச் சாதனத்தில் தமிழ்க் குரல் இல்லை; எழுத்தில் படிக்கலாம்.",
+    "en": "This device has no Tamil voice installed; you can read the text instead."
+  },
+  "noVoice": {
+    "ta": "இந்தச் சாதனத்தில் குரல் வசதி இல்லை.",
+    "en": "Voice playback is not available on this device."
+  },
+  "noMic": {
+    "ta": "பேச்சு உள்ளீடு இங்கே கிடைக்கவில்லை. எழுதுங்கள்.",
+    "en": "Speech input is not available here. Please type."
+  },
+  "noTaMic": {
+    "ta": "இங்கே தமிழ்ப் பேச்சு உள்ளீடு இல்லை. ஆங்கிலத்தில் பேசலாம் அல்லது எழுதலாம்.",
+    "en": "Tamil speech input is not available here. Try English or type."
+  },
+  "noSave": {
+    "ta": "சேமிக்கும் வசதி இங்கே இல்லை. திரைப்படம் எடுத்துக்கொள்ளுங்கள்.",
+    "en": "Saving is not available here. Take a screenshot instead."
+  },
+  "notFound": {
+    "ta": "இந்தப் பக்கம் கிடைக்கவில்லை.",
+    "en": "This page was not found."
+  }
+}

@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KALVI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one calm mobile column. Sticky header with language switch, bottom tab bar, floating helper that opens a chat sheet. */
+:root{
+  --bg:#f6f5fa; --surface:#ffffff; --fg:#1c1a2e; --muted:#5d5a73; --line:#e1def0;
+  --accent:#4a3fb0; --accent-fg:#ffffff; --soft:#ece9fb;
+  --teal:#0e7c86; --rose:#c63c7d;
+  --good:#1a7f4b; --good-bg:#e3f4ea; --warn:#9a4a08; --warn-bg:#fdf0e1; --bad:#b3261e; --bad-bg:#fbe7e5;
+  --pride-blue:#5bcefa; --pride-pink:#f5a9b8; --pride-white:#ffffff;
+  --font-body:'Inter','Noto Sans Tamil',system-ui,sans-serif;
+  --font-display:'Space Grotesk','Noto Sans Tamil',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12111c; --surface:#1b1a29; --fg:#eeedf7; --muted:#a9a6c0; --line:#302e47;
+    --accent:#a99cff; --accent-fg:#14122b; --soft:#272444;
+    --teal:#4fd1d9; --rose:#f07fb2;
+    --good:#5fd49a; --good-bg:#16301f; --warn:#f0a160; --warn-bg:#35240f; --bad:#ff8a80; --bad-bg:#3a1a18;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12111c; --surface:#1b1a29; --fg:#eeedf7; --muted:#a9a6c0; --line:#302e47;
+  --accent:#a99cff; --accent-fg:#14122b; --soft:#272444;
+  --teal:#4fd1d9; --rose:#f07fb2;
+  --good:#5fd49a; --good-bg:#16301f; --warn:#f0a160; --warn-bg:#35240f; --bad:#ff8a80; --bad-bg:#3a1a18;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:var(--font-body); font-size:16px; line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 150px;
+  overflow-wrap:anywhere;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:var(--font-display);line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:1.55rem} h2{font-size:1.2rem} h3{font-size:1.02rem}
+p{margin:0}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto}
+.en2{display:block;font-size:.86em;font-weight:400;color:var(--muted)}
+.btn .en2,.nav a .en2,.seg button .en2{color:inherit;opacity:.85}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:10px 0 12px}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,var(--pride-blue) 0 25%,var(--pride-pink) 25% 50%,var(--pride-white) 50% 60%,var(--pride-pink) 60% 75%,var(--pride-blue) 75%)}
+.top-in{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--fg)}
+.brand b{font-family:var(--font-display);font-size:1.4rem;letter-spacing:.06em}
+.brand span{font-size:.95rem;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:7px 12px;min-height:40px;cursor:pointer;font-size:.9rem;line-height:1.3}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+.seg.block{display:flex;width:100%}
+.seg.block button{flex:1}
+
+/* layout */
+main{padding-top:18px;display:flex;flex-direction:column;gap:18px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+a.card{display:block;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--accent)}
+.hero{background:var(--soft);border-color:transparent}
+.card h3+p,.card h2+p{margin-top:4px}
+.tag{display:inline-block;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px;
+  border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);font-weight:600;cursor:pointer;text-decoration:none;text-align:center;line-height:1.35}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{min-height:40px;padding:6px 14px;font-size:.92rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.full{width:100%}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--fg);flex:none}
+.iconbtn.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* chips and pills */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:.92rem;line-height:1.3;text-align:left}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;border-radius:999px;padding:3px 10px}
+.pill.good{background:var(--good-bg);color:var(--good)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.soft{background:var(--soft);color:var(--accent)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+
+/* forms */
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:600;font-size:.95rem}
+.field input,.field select,.field textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.field textarea{min-height:110px;resize:vertical}
+.err{color:var(--bad);font-size:.9rem;min-height:1.2em}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.note.warn{background:var(--warn-bg);color:var(--warn)}
+
+/* lists */
+.lessons{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lessons a{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;color:inherit;min-height:56px}
+.lessons a:hover{border-color:var(--accent)}
+.dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-size:.82rem;font-weight:600;color:var(--muted)}
+.dot.done{background:var(--good);border-color:var(--good);color:#fff}
+.dot.done svg{width:16px;height:16px}
+.lesson{font-size:1.04rem}
+.lblock+.lblock{margin-top:18px;padding-top:18px;border-top:1px dashed var(--line)}
+.lblock p{white-space:pre-wrap}
+.lblock p+p{margin-top:8px}
+.kv{display:grid;grid-template-columns:1fr;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}
+.kv:last-child{border-bottom:0}
+.kv dt{font-size:.85rem;color:var(--muted)}
+.kv dd{margin:0;font-weight:500}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;min-height:40px}
+
+/* quiz */
+.opt{display:flex;gap:10px;width:100%;text-align:left;padding:12px 14px;min-height:52px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;align-items:center}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt.ok{border-color:var(--good);background:var(--good-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt[disabled]{cursor:default}
+.opt b{width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none;font-size:.85rem}
+
+/* certificate */
+.cert{background:#fff;color:#1c1a2e;border:10px solid #4a3fb0;border-radius:6px;padding:26px 18px;text-align:center;position:relative;overflow:hidden}
+.cert .bands{position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,#5bcefa 0 25%,#f5a9b8 25% 50%,#e8e6f2 50% 60%,#f5a9b8 60% 75%,#5bcefa 75%)}
+.cert .en2{color:#5d5a73}
+.cert h1{font-size:1.1rem;letter-spacing:.14em;color:#4a3fb0;margin-top:8px}
+.cert .who{font-family:var(--font-display);font-size:1.9rem;line-height:1.25;margin:10px 0;color:#1c1a2e;border-bottom:2px solid #f5a9b8;display:inline-block;padding:0 10px 4px}
+.cert .ctitle{font-weight:700;font-size:1.2rem}
+.cert .meta{font-size:.88rem;color:#5d5a73;margin-top:14px}
+
+/* job results */
+.fit{font-size:.78rem;font-weight:700}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
+  padding:6px max(16px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.nav-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:10px;text-decoration:none;color:var(--muted);font-size:.78rem;line-height:1.2;text-align:center;min-height:52px;justify-content:center}
+.nav a[aria-current="page"]{color:var(--accent);background:var(--soft);font-weight:600}
+.nav a .en2{font-size:.9em}
+
+/* helper */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:25;
+  display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px;border-radius:999px;border:0;background:var(--rose);color:#fff;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.scrim{position:fixed;inset:0;background:rgba(10,8,25,.45);z-index:35}
+.sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:720px;height:min(82vh,680px);z-index:40;background:var(--bg);
+  border:1px solid var(--line);border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.sheet-h h2{font-size:1.05rem}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.m{max-width:92%;padding:10px 13px;border-radius:14px;white-space:pre-wrap;line-height:1.6}
+.m.bot{background:var(--surface);border:1px solid var(--line);align-self:flex-start}
+.m.me{background:var(--accent);color:var(--accent-fg);align-self:flex-end}
+.m .spk{display:inline-flex;margin-top:6px;border:0;background:transparent;color:var(--accent);cursor:pointer;padding:4px 0;min-height:32px;align-items:center;gap:6px;font-size:.85rem;font-weight:600}
+.sheet-f{padding:10px 14px 12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.sheet-f .row{flex-wrap:nowrap;align-items:flex-end}
+.sheet-f textarea{flex:1;min-width:0;min-height:46px;max-height:110px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);resize:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:.92rem;max-width:min(92vw,520px);text-align:center}
+@media (prefers-reduced-motion:no-preference){.toast{animation:pop .2s ease-out}@keyframes pop{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}}
+</style>
+<style>html{color-scheme:light}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+
+
+<div id="chrome-top" class="top"><div class="top-in">
+  <a class="brand" href="#home" aria-label="KALVI"><b>KALVI</b><span>கல்வி</span></a>
+  <div class="seg" id="langseg" role="group" aria-label="Language"></div>
+</div></div>
+
+<div class="wrap"><main id="app" aria-live="polite"></main></div>
+
+<nav class="nav" id="nav" hidden><div class="nav-in" id="navin"></div></nav>
+
+<button class="fab" id="fab" type="button" hidden></button>
+
+<div id="scrim" class="scrim" hidden></div>
+<section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" hidden>
+  <div class="sheet-h">
+    <h2 id="sheet-t"></h2>
+    <button class="iconbtn" id="sheet-x" type="button" aria-label="Close"></button>
+  </div>
+  <div class="msgs" id="msgs"></div>
+  <div class="sheet-f">
+    <div class="chips" id="sugg"></div>
+    <div class="row">
+      <textarea id="chat-in" rows="1"></textarea>
+      <button class="iconbtn" id="mic" type="button" hidden></button>
+      <button class="iconbtn on" id="send" type="button"></button>
+    </div>
+    <div class="small muted" id="partial" aria-live="polite"></div>
+  </div>
+</section>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICONS={
+  home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h4z"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  speaker:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+  lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  award:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',
+  send:'<path d="M4 12l16-8-6 16-3-7z"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',
+  download:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'
+};
+const ic=n=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||'')+'</svg>';
+
+/* ---------- state ---------- */
+const KEY='kalvi.v1';
+let S={profile:null,lang:'both',cls:10,ptab:'about',about:'',prog:{},certs:{},skills:[],work:'either',place:'',jobRes:null,cache:{units:{},lessons:{}}};
+try{
+  const raw=localStorage.getItem(KEY);
+  if(raw){const o=JSON.parse(raw);S=Object.assign(S,o);S.cache=Object.assign({units:{},lessons:{}},o.cache||{});}
+}catch(e){}
+let saveT=null;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}},60);}
+
+/* ---------- strings ---------- */
+const STR={
+  tag:['உங்கள் வேகத்தில், தமிழிலும் ஆங்கிலத்திலும் கற்கலாம்','Learn at your own pace, in Tamil and English'],
+  nHome:['முகப்பு','Home'], nMy:['என் படிப்புகள்','My Courses'], nProfile:['சுயவிவரம்','Profile'],
+  welcome:['கல்விக்கு வரவேற்கிறோம்','Welcome to KALVI'],
+  welcomeSub:['திருநர் சமூகத்திற்கான இலவசக் கற்றல் தளம். உங்களைப் பற்றி சிறிது சொல்லுங்கள். இதைச் சேமித்து, நீங்கள் எப்போது வந்தாலும் விட்ட இடத்திலிருந்து தொடர உதவுவோம்.','A free learning space for the transgender community. Tell us a little about you. We save it so you can pick up where you left off.'],
+  editTitle:['என் விவரங்களை மாற்று','Edit my details'],
+  fName:['பெயர்','Name'], fAge:['வயது','Age'], fGender:['பாலின அடையாளம்','Gender identity'],
+  fEmail:['மின்னஞ்சல் (இருந்தால்)','Email (if you have one)'], fAadhaar:['ஆதார் எண் (விருப்பம்)','Aadhaar number (optional)'],
+  fPhone:['தொலைபேசி எண்','Phone number'], fEdu:['ஏற்கனவே முடித்த வகுப்பு','Class already completed'],
+  select:['தேர்ந்தெடுக்கவும்','Select'],
+  saveGo:['சேமித்துத் தொடர்க','Save and continue'], saveOnly:['சேமி','Save'],
+  privacy:['உங்கள் விவரங்கள் இந்தச் சாதனத்தில் மட்டுமே சேமிக்கப்படும். ஆதார் எண் தர வேண்டியதில்லை; தந்தால் மறைத்தே காட்டப்படும்.','Your details stay on this device only. You do not have to give Aadhaar. If you do, it is always shown hidden.'],
+  eName:['பெயரை உள்ளிடவும்.','Please enter your name.'], eAge:['10 முதல் 99 வரை வயதை உள்ளிடவும்.','Enter an age from 10 to 99.'],
+  ePhone:['10 இலக்க தொலைபேசி எண்ணை உள்ளிடவும்.','Enter a 10-digit phone number.'],
+  eAadhaar:['ஆதார் எண் 12 இலக்கங்கள் இருக்க வேண்டும்.','Aadhaar must have 12 digits.'], eEmail:['மின்னஞ்சலைச் சரிபார்க்கவும்.','Please check the email address.'],
+  eEdu:['முடித்த வகுப்பைத் தேர்ந்தெடுக்கவும்.','Please choose the class you completed.'],
+  hi:['வணக்கம்','Vanakkam'],
+  hiSub:['இன்று என்ன கற்கலாம்?','What would you like to learn today?'],
+  tCourses:['படிப்புகள்','Courses'], tJobs:['வேலைகள்','Jobs'],
+  cont:['தொடர்ந்து கற்க','Continue learning'], resume:['தொடர்க','Resume'],
+  gBoard:['தமிழ்நாடு மாநிலக் கல்வி வாரியம்','Tamil Nadu State Board'],
+  gBoardSub:['10, 11, 12ஆம் வகுப்புப் பாடங்கள். AI துணையுடன் படிக்கவும், ஒவ்வொரு பாடத்துக்கும் வினாடி வினா உண்டு.','Class 10, 11 and 12 subjects. Study with AI help, with a quiz for every subject.'],
+  gSkills:['வேலைக்கான திறன்கள்','Skills for work'],
+  gSkillsSub:['தையல், அழகுக்கலை, கணக்கு, கணினி, ஆங்கிலம் மற்றும் தொழில் தொடங்கும் அடிப்படைகள்.','Tailoring, beauty, accounts, computers, English and starting a business.'],
+  class:['வகுப்பு','Class'], lessonsW:['பாடங்கள்','lessons'],
+  completed:['முடித்தது','Completed'], notStarted:['தொடங்கவில்லை','Not started'],
+  official:['அதிகாரப்பூர்வப் பாடநூல்கள்','Official textbooks'],
+  aiNote:['இந்தப் பாடங்கள் AI எழுதிய படிப்புத் துணை. இவை அதிகாரப்பூர்வப் பாடநூல் அல்ல. எப்போதும் உங்கள் பாடநூலுடன் ஒப்பிடுங்கள்.','These lessons are AI-written study help. They are not the official textbook. Always check against your textbook.'],
+  back:['பின்','Back'], course:['படிப்பு','Course'],
+  progress:['உங்கள் முன்னேற்றம்','Your progress'],
+  loadingUnits:['பாடப்பகுதிகளை ஏற்றுகிறது…','Loading chapters…'],
+  unitsFail:['பாடப்பகுதிகளை ஏற்ற முடியவில்லை. கீழே முழுப் பாட மேலோட்டம் உள்ளது.','Could not load chapters. A full subject overview is below instead.'],
+  retry:['மீண்டும் முயல்க','Try again'],
+  overview:['முழுப் பாட மேலோட்டம்','Full subject overview'],
+  finalQuiz:['இறுதி வினாடி வினா','Final quiz'],
+  quizLocked:['எல்லாப் பாடங்களையும் முடித்தால் வினாடி வினா திறக்கும்.','Finish all lessons to unlock the quiz.'],
+  quizReady:['தயார்! 60% அல்லது அதற்கு மேல் பெற்றால் சான்றிதழ் கிடைக்கும்.','Ready! Score 60% or more to earn your certificate.'],
+  startQuiz:['வினாடி வினா தொடங்கு','Start quiz'],
+  certEarned:['சான்றிதழ் பெற்றுள்ளீர்கள்','Certificate earned'], viewCert:['சான்றிதழைக் காண்','View certificate'],
+  listen:['கேளுங்கள்','Listen'], askHelper:['உதவியாளரிடம் கேள்','Ask the helper'],
+  markDone:['பாடம் முடிந்தது','Mark lesson complete'], lessonDone:['பாடம் முடிந்தது!','Lesson complete!'],
+  writing:['பாடம் தயாராகிறது…','Preparing your lesson…'],
+  stop:['நிறுத்து','Stop'],
+  qOf:['கேள்வி','Question'], next:['அடுத்தது','Next'], seeResult:['முடிவைப் பார்','See result'],
+  right:['சரி!','Correct!'], wrong:['சரியான விடை குறிக்கப்பட்டுள்ளது.','The correct answer is highlighted.'],
+  quizLoading:['கேள்விகளைத் தயாரிக்கிறது…','Preparing your questions…'],
+  quizFail:['கேள்விகளை உருவாக்க முடியவில்லை.','Could not prepare the questions.'],
+  score:['மதிப்பெண்','Score'], passed:['வாழ்த்துகள்! தேர்ச்சி பெற்றீர்கள்.','Congratulations! You passed.'],
+  failed:['இன்னும் சிறிது படித்து மீண்டும் முயலுங்கள். 60% தேவை.','Study a little more and try again. You need 60%.'],
+  again:['மீண்டும் எழுது','Take quiz again'], toCourse:['படிப்புக்குத் திரும்பு','Back to course'],
+  certTitle:['நிறைவுச் சான்றிதழ்','Certificate of Completion'],
+  certThat:['இதன்மூலம் சான்றளிக்கப்படுகிறது','This is to certify that'],
+  certDid:['வெற்றிகரமாக முடித்தவர்','has successfully completed'],
+  certNote:['இது கல்வி தளத்தின் நிறைவுச் சான்று. அரசு வழங்கும் சான்றிதழ் அல்ல.','This is a KALVI learning completion proof. It is not a government certificate.'],
+  saveImg:['படமாகச் சேமி','Save as image'], date:['தேதி','Date'], certId:['சான்று எண்','Certificate no.'],
+  savedOk:['சேமிக்கப்பட்டது','Saved'],
+  myEmpty:['இன்னும் எந்தப் படிப்பையும் தொடங்கவில்லை. முகப்புப் பக்கத்தில் ஒன்றைத் தேர்ந்தெடுங்கள்.','You have not started a course yet. Pick one on the Home page.'],
+  goHome:['முகப்புக்குச் செல்','Go to Home'],
+  inProgress:['நடப்பவை','In progress'], doneList:['முடித்தவை','Completed'],
+  pAbout:['என்னைப் பற்றி','About me'], pDetails:['என் விவரங்கள்','My details'], pCourses:['என் படிப்புகள்','My courses'],
+  aboutHint:['உங்கள் இலக்குகள், விருப்பங்கள், கனவுகளைச் சில வரிகளில் எழுதுங்கள்.','Write a few lines about your goals, interests and dreams.'],
+  stats:['தொடங்கியவை','started'], statsDone:['முடித்தவை','completed'], statsCert:['சான்றிதழ்கள்','certificates'],
+  edit:['மாற்று','Edit'], clearAll:['இந்தச் சாதனத்திலிருந்து என் தகவலை நீக்கு','Remove my data from this device'],
+  clearSure:['உறுதியாக நீக்கவா? முன்னேற்றமும் சான்றிதழ்களும் அழியும்.','Remove for sure? Progress and certificates will be deleted.'],
+  yesRemove:['ஆம், நீக்கு','Yes, remove'], cancel:['வேண்டாம்','Cancel'],
+  maskedNote:['ஆதார் மறைக்கப்பட்டுள்ளது','Aadhaar is hidden'], none:['கொடுக்கவில்லை','Not given'],
+  jobsTitle:['உங்கள் திறன்களுக்கு ஏற்ற வேலைகள்','Work that fits your skills'],
+  jobsSub:['உங்களுக்குத் தெரிந்த திறன்களைத் தேர்ந்தெடுங்கள். AI உங்களுக்குப் பொருந்தும் வேலைகளையும் துறைகளையும் ஆராயும்.','Choose the skills you already know. The AI will study them and suggest jobs and fields that fit you.'],
+  skillsKnown:['எனக்குத் தெரிந்த திறன்கள்','Skills I know'],
+  addSkill:['வேறு திறன் சேர்','Add another skill'], addBtn:['சேர்','Add'],
+  lookFor:['நான் தேடுவது','I am looking for'], wJob:['வேலை','A job'], wSelf:['சுயதொழில்','Self-employment'], wEither:['இரண்டும்','Either'],
+  place:['ஊர் / மாவட்டம் (விருப்பம்)','Town or district (optional)'],
+  analyse:['என் திறன்களை ஆராய்','Analyse my skills'], analysing:['ஆராய்கிறது…','Analysing…'],
+  needSkill:['குறைந்தது ஒரு திறனைத் தேர்ந்தெடுங்கள்.','Pick at least one skill.'],
+  fromCerts:['உங்கள் சான்றிதழ்களிலிருந்து','From your certificates'],
+  matches:['உங்களுக்குப் பொருந்துபவை','Good matches for you'], fitHigh:['மிகப் பொருத்தம்','Strong fit'], fitMed:['பொருத்தம்','Good fit'],
+  nextSteps:['அடுத்த படிகள்','Next steps'], learnNext:['அடுத்து கற்கலாம்','Learn next'],
+  jobsNote:['இவை உங்கள் திறன்களுக்கேற்ற வழிகாட்டல்கள். காலியிடங்கள் அல்ல.','These are career guides based on your skills. They are not live vacancies.'],
+  explore:['திறன்களும் துறைகளும்','Skills and fields to explore'],
+  rolesW:['வேலைகள்','Roles'], skillsW:['தேவையான திறன்கள்','Skills needed'], takeW:['KALVI படிப்பு','KALVI course'],
+  support:['திருநர்களுக்கான நலத்திட்டங்கள், அடையாள அட்டை, பயிற்சித் திட்டங்கள் பற்றி உங்கள் மாவட்ட சமூக நலத்துறை அலுவலகத்தில் கேளுங்கள்.','Ask your district Social Welfare office about welfare schemes, ID cards and training programmes for transgender persons.'],
+  helper:['கல்வி உதவியாளர்','KALVI Helper'], helperShort:['உதவி','Help'],
+  typeHere:['உங்கள் கேள்வியை எழுதுங்கள்…','Type your question…'],
+  sendW:['அனுப்பு','Send'], micOn:['பேசுங்கள்','Speak'], thinking:['யோசிக்கிறேன்…','Thinking…'],
+  s1:['எப்படித் தொடங்குவது?','How do I start?'], s2:['இந்தப் பாடத்தை எளிதாக விளக்கு','Explain this lesson simply'], s3:['எனக்கு எந்த வேலை பொருந்தும்?','Which job suits me?'], s4:['ஆங்கிலப் பேச்சுப் பயிற்சி செய்யலாமா?','Can we practise spoken English?'],
+  hello:['வணக்கம்! நான் கல்வி உதவியாளர். படிப்பைத் தேர்ந்தெடுக்க, பாடத்தைப் புரிந்துகொள்ள, வினாடி வினாவுக்குத் தயாராக, வேலை வழிகாட்டலுக்கு உதவுவேன். தமிழிலோ ஆங்கிலத்திலோ கேளுங்கள்; எழுதியும் பேசியும் கேட்கலாம்.','Hello! I am the KALVI Helper. I can help you pick a course, understand a lesson, get ready for a quiz and find work that fits you. Ask in Tamil or English, by typing or by voice.'],
+  helperOff:['AI உதவியாளர் இந்தப் பக்கத்தில் கிடைக்கவில்லை. நீங்கள் ஏற்கனவே திறந்த பாடங்களையும் வினாடி வினாக்களையும் தொடர்ந்து பயன்படுத்தலாம்.','The AI helper is not available on this page. You can still use lessons and quizzes you have already opened.'],
+  errOff:['AI இங்கே அனுமதிக்கப்படவில்லை. அனுமதி கேட்கும்போது ஒப்புக்கொண்டு மீண்டும் முயலுங்கள்.','AI is not allowed here yet. Allow it when asked, then try again.'],
+  errRate:['கோரிக்கைகள் அதிகம். சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.','Too many requests. Please wait a little and try again.'],
+  errGen:['ஏதோ தவறு நடந்தது. மீண்டும் முயலுங்கள்.','Something went wrong. Please try again.'],
+  noTaVoice:['இந்தச் சாதனத்தில் தமிழ்க் குரல் இல்லை; எழுத்தில் படிக்கலாம்.','This device has no Tamil voice installed; you can read the text instead.'],
+  noVoice:['இந்தச் சாதனத்தில் குரல் வசதி இல்லை.','Voice playback is not available on this device.'],
+  noMic:['பேச்சு உள்ளீடு இங்கே கிடைக்கவில்லை. எழுதுங்கள்.','Speech input is not available here. Please type.'],
+  noTaMic:['இங்கே தமிழ்ப் பேச்சு உள்ளீடு இல்லை. ஆங்கிலத்தில் பேசலாம் அல்லது எழுதலாம்.','Tamil speech input is not available here. Try English or type.'],
+  noSave:['சேமிக்கும் வசதி இங்கே இல்லை. திரைப்படம் எடுத்துக்கொள்ளுங்கள்.','Saving is not available here. Take a screenshot instead.'],
+  notFound:['இந்தப் பக்கம் கிடைக்கவில்லை.','This page was not found.']
+};
+function L(a){
+  if(!a) return '';
+  if(S.lang==='ta') return a[0];
+  if(S.lang==='en') return a[1];
+  return '<span>'+a[0]+'</span><span class="en2">'+a[1]+'</span>';
+}
+const t=k=>L(STR[k]);
+function LP(a){ // plain text, safe for attributes
+  if(!a) return '';
+  if(S.lang==='ta') return a[0];
+  if(S.lang==='en') return a[1];
+  return a[0]+' / '+a[1];
+}
+const tp=k=>LP(STR[k]);
+
+/* ---------- catalogue ---------- */
+const Q=(qt,qe,opts,a)=>({q:[qt,qe],o:opts,a:a});
+const SUBJ={
+  maths:['கணிதம்','Mathematics'], science:['அறிவியல்','Science'], social:['சமூக அறிவியல்','Social Science'],
+  english:['ஆங்கிலம்','English'], tamil:['தமிழ்','Tamil'], physics:['இயற்பியல்','Physics'], chemistry:['வேதியியல்','Chemistry'],
+  biology:['உயிரியல்','Biology'], commerce:['வணிகவியல்','Commerce'], accountancy:['கணக்குப் பதிவியல்','Accountancy'], economics:['பொருளியல்','Economics']
+};
+const CLS={10:['maths','science','social','english','tamil'],11:['maths','physics','chemistry','biology','commerce','accountancy','economics'],12:['maths','physics','chemistry','biology','commerce','accountancy','economics']};
+const COURSES=[];
+const COURSE={};
+Object.keys(CLS).forEach(cls=>{
+  CLS[cls].forEach(sj=>{
+    const n=SUBJ[sj];
+    const c={id:'c'+cls+sj,g:'a',cls:+cls,subj:sj,
+      name:[n[0]+' · '+cls+'ஆம் வகுப்பு',n[1]+' · Class '+cls],
+      desc:['தமிழ்நாடு மாநிலக் கல்வி வாரியப் பாடத்திட்டத்தை ஒட்டிய AI துணைப் பாடங்களும் வினாடி வினாவும்.','AI-assisted lessons and a quiz, aligned to the Tamil Nadu State Board syllabus.'],
+      lessons:null,quiz:null};
+    COURSES.push(c);COURSE[c.id]=c;
+  });
+});
+function skill(id,name,desc,lessons,quiz){const c={id:id,g:'s',name:name,desc:desc,lessons:lessons,quiz:quiz};COURSES.push(c);COURSE[id]=c;}
+skill('tally',['கணக்கியலும் டேலியும்','Basic Accounting and Tally'],['கணக்கு எழுதுதல் முதல் டேலி பிரைம், ஜிஎஸ்டி வரை.','From bookkeeping to Tally Prime and GST.'],
+ [['கணக்கியல் அறிமுகம்','Introduction to Accounting'],['அடிப்படைக் கணக்கு எழுதுதல்','Basic Bookkeeping'],['டேலி பிரைம் அறிமுகம்','Tally Prime Introduction'],['நிறுவனக் கணக்கு உருவாக்குதல்','Creating Company Accounts'],['விற்பனை மற்றும் கொள்முதல் பதிவுகள்','Sales and Purchase Entries'],['ஜிஎஸ்டி அடிப்படைகள்','GST Basics'],['நிதி அறிக்கைகள்','Financial Reports'],['செய்முறைப் பயிற்சிகள்','Practical Exercises']],
+ [Q('இரட்டைப் பதிவு முறையில் ஒவ்வொரு பரிவர்த்தனையும் பாதிப்பது:','In double-entry bookkeeping, every transaction affects:',[['குறைந்தது இரண்டு கணக்குகளை','At least two accounts'],['ஒரு கணக்கை மட்டும்','Only one account'],['பணத்தை மட்டும்','Only cash'],['வங்கியை மட்டும்','Only the bank']],0),
+  Q('இந்தியச் சிறு வணிகங்களில் கணக்குக்குப் பயன்படும் மென்பொருள் எது?','Which software is widely used for accounts in small Indian businesses?',[['டேலி பிரைம்','Tally Prime'],['போட்டோஷாப்','Photoshop'],['விஎல்சி','VLC'],['பெயிண்ட்','Paint']],0),
+  Q('ஜிஎஸ்டி என்பதன் விரிவாக்கம்:','GST stands for:',[['சரக்கு மற்றும் சேவை வரி','Goods and Services Tax'],['பொது விற்பனை வரி','General Sales Tax'],['அரசு சேமிப்பு வரி','Government Savings Tax'],['சரக்கு சேமிப்பு வரி','Goods Saving Tax']],0),
+  Q('விற்பனையிலிருந்து சரக்கின் விலையைக் கழித்தால் கிடைப்பது:','Sales minus the cost of goods sold gives:',[['மொத்த இலாபம்','Gross profit'],['மூலதனம்','Capital'],['கடன்','Loan'],['வரி','Tax']],0)]);
+skill('beauty',['அழகும் நலவாழ்வும்','Beauty and Wellness'],['சரும, முடி பராமரிப்பு, ஒப்பனை, நகப் பராமரிப்பு, சலூன் அடிப்படைகள்.','Skin, hair, makeup, nails and salon basics.'],
+ [['அழகு மற்றும் நலவாழ்வு அறிமுகம்','Introduction to Beauty and Wellness'],['சருமப் பராமரிப்பு அடிப்படைகள்','Skincare Basics'],['முடி பராமரிப்பும் சிகை அலங்காரமும்','Haircare and Hair Styling'],['ஒப்பனை நுட்பங்கள்','Makeup Techniques'],['நகப் பராமரிப்பு','Nail Care'],['சுகாதாரமும் தூய்மையும்','Hygiene and Sanitation'],['சலூன் மேலாண்மை அடிப்படைகள்','Salon Management Basics'],['செய்முறைக் கற்றல் செயல்பாடுகள்','Practical Learning Activities']],
+ [Q('புதிய வாடிக்கையாளருக்குக் கருவியைப் பயன்படுத்தும் முன்:','Before using a tool on a new client, you should:',[['சுத்தம் செய்து கிருமிநீக்கம் செய்ய வேண்டும்','Clean and disinfect it'],['ஆடையில் துடைக்க வேண்டும்','Wipe it on your apron'],['சாதாரண நீரில் மட்டும் கழுவ வேண்டும்','Rinse with plain water only'],['சுத்தமாகத் தெரிந்தால் தவிர்க்கலாம்','Skip it if it looks clean']],0),
+  Q('வாடிக்கையாளர் சருமத்தில் புதிய பொருளைப் பூசும் முன் என்ன செய்ய வேண்டும்?','What should you do before using a new product on a client’s skin?',[['சிறிய இடத்தில் சோதனை (பேட்ச் டெஸ்ட்)','A small patch test'],['முழு முகத்திலும் பூசுவது','Apply it on the whole face'],['வெளியே காத்திருக்கச் சொல்வது','Ask them to wait outside'],['எதுவும் தேவையில்லை','Nothing is needed']],0),
+  Q('சன்ஸ்கிரீன் முக்கியமாகக் காப்பது:','Sunscreen mainly protects the skin from:',[['புற ஊதாக் கதிர்களிலிருந்து','UV rays'],['தூசியிலிருந்து மட்டும்','Dust only'],['பசியிலிருந்து','Hunger'],['குளிரிலிருந்து','Cold']],0),
+  Q('நல்ல சலூன் பராமரிக்க வேண்டிய பதிவு:','A good salon keeps a record of:',[['முன்பதிவுகளும் வாடிக்கையாளர் விருப்பங்களும்','Appointments and customer preferences'],['வானிலை மட்டும்','Only the weather'],['அண்டை வீட்டார் பெயர்கள்','Neighbours’ names'],['எதுவுமில்லை','Nothing']],0)]);
+skill('tailor',['தையல் கலை','Tailoring'],['அளவு எடுப்பது முதல் ரவிக்கை, குர்தா தைப்பது வரை; தையல் கடை தொடங்கும் வழிகள்.','From taking measurements to stitching a blouse and kurta, and starting a tailoring shop.'],
+ [['கருவிகளும் பொருட்களும்','Tools and Materials'],['உடல் அளவுகள் எடுத்தல்','Taking Body Measurements'],['கை மற்றும் இயந்திரத் தையல்','Hand and Machine Stitching'],['வெட்டுதலும் மாதிரி தயாரித்தலும்','Cutting and Pattern Making'],['ரவிக்கை மற்றும் குர்தா தைத்தல்','Stitching a Blouse and Kurta'],['இறுதிப்பணிகளும் மாற்றங்களும்','Finishing and Alterations'],['தையல் கடை தொடங்குதல்','Starting a Tailoring Shop']],
+ [Q('உடல் அளவு எடுக்கப் பயன்படும் கருவி:','Which tool is used to take body measurements?',[['அளவு நாடா','Measuring tape'],['சுவர் அளவுகோல்','A wall ruler'],['எடைத் தராசு','Weighing scale'],['வெப்பமானி','Thermometer']],0),
+  Q('துணி வெட்டும் முன் தையற்காரர் செய்ய வேண்டியது:','Before cutting fabric, a tailor should:',[['இருமுறை அளந்து குறியிட வேண்டும்','Measure twice and mark'],['உடனே வெட்ட வேண்டும்','Cut at once'],['கத்தரிக்கோலை எண்ணெயில் கழுவ வேண்டும்','Wash the scissors in oil'],['குறியிடாமல் விட வேண்டும்','Skip the marking']],0),
+  Q('தையல் விளிம்பு (சீம் அலவன்ஸ்) என்றால்:','Seam allowance means:',[['தைப்பதற்காக ஓரத்தில் விடும் கூடுதல் துணி','Extra cloth left at the edge for stitching'],['ஆடையின் விலை','The price of the dress'],['நூலின் நிறம்','The colour of the thread'],['ஊசியின் அளவு','The size of the needle']],0),
+  Q('தையல் தொழில் வளர நல்ல பழக்கம்:','A good habit for growing a tailoring business:',[['சொன்ன தேதியில் ஆடையைக் கொடுப்பது','Delivering on the promised date'],['எப்போதும் தாமதிப்பது','Always being late'],['பதிவு வைக்காமல் இருப்பது','Keeping no records'],['வாடிக்கையாளரைத் தவிர்ப்பது','Avoiding customers']],0)]);
+skill('python',['பைதான் நிரலாக்கம்','Python Programming'],['நிரலாக்கம் என்றால் என்ன என்பதிலிருந்து சிறு திட்டங்கள் வரை.','From what programming is to small projects.'],
+ [['நிரலாக்க அறிமுகம்','Introduction to Programming'],['பைதான் அடிப்படைகள்','Python Basics'],['மாறிகளும் தரவு வகைகளும்','Variables and Data Types'],['செயலிகளும் நிபந்தனைகளும்','Operators and Conditions'],['சுழற்சிகள்','Loops'],['செயல்கூறுகள்','Functions'],['பட்டியல்களும் அகராதிகளும்','Lists and Dictionaries'],['சிறு திட்டங்களும் பயிற்சியும்','Mini Projects and Practice']],
+ [Q('பைதானில் திரையில் எழுத்தை அச்சிடுவது எது?','Which line prints text on the screen in Python?',['print("Hello")','echo Hello','cout << Hello','write Hello'],0),
+  Q('2 + 3 * 2 இன் விடை என்ன?','What is the result of 2 + 3 * 2?',['8','10','7','12'],0),
+  Q('பொருட்களின் மீது சுழலும் சுழற்சியைத் தொடங்கும் சொல் எது?','Which keyword starts a loop that goes over items?',['for','if','def','else'],0),
+  Q('பைதானில் பட்டியல் (list) எது?','Which one is a list in Python?',['[1, 2, 3]','(1, 2, 3)','{"a": 1}','"123"'],0)]);
+skill('digital',['கணினி அடிப்படைகள்','Digital Literacy and Computer Basics'],['கணினி, எம்எஸ் ஆபிஸ், இணையம், மின்னஞ்சல், பாதுகாப்பான டிஜிட்டல் பணப்பரிவர்த்தனை.','Computers, MS Office, internet, email and safe digital payments.'],
+ [['கணினி அறிமுகம்','Introduction to Computers'],['வன்பொருளும் மென்பொருளும்','Computer Hardware and Software'],['விசைப்பலகை மற்றும் சுட்டி பயிற்சி','Keyboard and Mouse Skills'],['எம்எஸ் வேர்டு','MS Word'],['எம்எஸ் எக்செல்','MS Excel'],['எம்எஸ் பவர்பாயிண்ட்','MS PowerPoint'],['இணையமும் மின்னஞ்சலும்','Internet and Email'],['இணையப் பாதுகாப்பும் டிஜிட்டல் பணப்பரிவர்த்தனையும்','Online Safety and Digital Payments']],
+ [Q('உள்ளீட்டுச் சாதனம் எது?','Which one is an input device?',[['விசைப்பலகை','Keyboard'],['திரை','Monitor'],['அச்சுப்பொறி','Printer'],['ஒலிபெருக்கி','Speaker']],0),
+  Q('அட்டவணை மற்றும் கணக்கீடுகளுக்குப் பயன்படும் நிரல் எது?','Which program is used for tables and calculations?',[['எம்எஸ் எக்செல்','MS Excel'],['எம்எஸ் பெயிண்ட்','MS Paint'],['நோட்பேட்','Notepad'],['மீடியா பிளேயர்','Media Player']],0),
+  Q('பணம் “பெற” உங்கள் யுபிஐ பின் கேட்டு செய்தி வந்தால்:','A message asks for your UPI PIN to “receive” money. You should:',[['பின் எண்ணை ஒருபோதும் பகிரக் கூடாது; அது பணம் செலுத்த மட்டுமே','Never share it; the PIN is only for paying'],['உடனே பகிர வேண்டும்','Share it quickly'],['எஸ்எம்எஸ் ஆக அனுப்ப வேண்டும்','Send it by SMS'],['இணையத்தில் பதிவிட வேண்டும்','Post it online']],0),
+  Q('மின்னஞ்சல் முகவரியில் எப்போதும் இருக்கும் குறி:','An email address always contains the symbol:',['@','#','%','&'],0)]);
+skill('english',['பேசும் ஆங்கிலமும் தொடர்புத் திறனும்','Spoken English and Communication Skills'],['எழுத்து, சொற்கள், இலக்கணம், அன்றாட உரையாடல், நேர்காணல் பயிற்சி.','Letters, words, grammar, daily conversation and interview practice.'],
+ [['ஆங்கில எழுத்துகளும் சொற்களும்','English Alphabet and Vocabulary'],['அடிப்படை இலக்கணம்','Basic Grammar'],['அன்றாட உரையாடல்கள்','Everyday Conversations'],['பேச்சுப் பயிற்சி','Speaking Practice'],['படித்தலும் எழுதுதலும்','Reading and Writing'],['உச்சரிப்பு','Pronunciation'],['நேர்காணல் உரையாடல் பயிற்சி','Interview Communication Practice'],['தன்னம்பிக்கை வளர்த்தல்','Confidence Building']],
+ [Q('சரியான வாக்கியத்தைத் தேர்ந்தெடுக்கவும்.','Choose the correct sentence.',['She goes to work every day.','She go to work every day.','She going to work every day.','She gone to work every day.'],0),
+  Q('காலையில் ஒருவரை மரியாதையாக வாழ்த்தும் வழி:','A polite way to greet someone in the morning:',['Good morning','Good night','Goodbye','See you never'],0),
+  Q('“உங்களைப் பற்றி சொல்லுங்கள்” என்ற கேள்விக்கு நல்ல பதிலில் இருக்க வேண்டியது:','A good answer to “Tell me about yourself” includes:',[['உங்கள் பெயர், கற்றல், திறன்கள்','Your name, learning and skills'],['புகார்கள் மட்டும்','Only complaints'],['எதுவுமில்லை','Nothing'],['நகைச்சுவை மட்டும்','Only jokes']],0),
+  Q('“child” என்பதன் பன்மை:','The plural of “child” is:',['children','childs','childes','childrens'],0)]);
+skill('entre',['தொழில்முனைவும் நிதி அறிவும்','Entrepreneurship and Financial Literacy'],['தொழில் யோசனை, திட்டமிடல், சேமிப்பு, வங்கி, கடன், டிஜிட்டல் பணம், சிறு வணிக மேலாண்மை.','Business ideas, planning, saving, banking, loans, digital money and running a small business.'],
+ [['தொழில்முனைவு அறிமுகம்','Introduction to Entrepreneurship'],['தொழில் யோசனைகளைக் கண்டறிதல்','Identifying Business Ideas'],['வணிகத் திட்டமிடல்','Business Planning'],['வரவு-செலவுத் திட்டமும் சேமிப்பும்','Budgeting and Saving'],['அடிப்படை வங்கிச் சேவைகள்','Basic Banking'],['கடன்களும் வட்டியும்','Understanding Loans and Interest'],['டிஜிட்டல் பணப்பரிவர்த்தனை','Digital Payments'],['சந்தைப்படுத்தலும் வாடிக்கையாளர் சேவையும்','Marketing and Customer Service'],['சிறு வணிக மேலாண்மை','Managing a Small Business']],
+ [Q('இலாபம் என்பது:','Profit is:',[['வருமானம் − செலவு','Income minus expenses'],['வருமானம் + செலவு','Income plus expenses'],['செலவு மட்டும்','Only expenses'],['சேமிப்பு மட்டும்','Only savings']],0),
+  Q('₹1,000க்கு ஆண்டுக்கு 10% வீதம் 2 ஆண்டுகளுக்கான தனி வட்டி:','Simple interest on ₹1,000 at 10% a year for 2 years is:',['₹200','₹100','₹2,000','₹20'],0),
+  Q('கடன் வாங்கும் முன் பார்க்க வேண்டியது:','Before taking a loan, you should check:',[['வட்டி விகிதமும் மாதத் தவணைத் தொகையும்','The interest rate and the monthly repayment'],['வங்கியின் நிறம் மட்டும்','Only the colour of the bank'],['எதுவுமில்லை','Nothing'],['நண்பரின் கருத்து மட்டும்','Only a friend’s opinion']],0),
+  Q('வாடிக்கையாளர்களைத் தக்கவைக்கும் நல்ல வழி:','A good way to keep customers:',[['நட்பான, நேர்மையான சேவை','Friendly, honest service'],['கடுமையான பதில்','Rude replies'],['விலையை மறைப்பது','Hiding prices'],['தாமத விநியோகம்','Late delivery']],0)]);
+
+/* skills for the jobs page */
+const SK=[
+  ['tailoring','தையல்','Tailoring'],['hair','முடி அலங்காரம்','Hair styling'],['makeup','ஒப்பனை','Makeup'],['cooking','சமையல்','Cooking'],
+  ['typing','தமிழ்/ஆங்கில தட்டச்சு','Typing'],['office','எம்எஸ் ஆபிஸ்','MS Office'],['tally','டேலி / கணக்கு','Tally / accounts'],['python','பைதான்','Python'],
+  ['english','பேசும் ஆங்கிலம்','Spoken English'],['customer','வாடிக்கையாளர் சேவை','Customer service'],['sales','கடை / விற்பனை','Shop and sales'],['driving','வாகனம் ஓட்டுதல்','Driving'],
+  ['teaching','பாடம் சொல்லித்தருதல்','Teaching or tuition'],['craft','கைவினைப் பொருட்கள்','Handicrafts'],['arts','நடனம் / இசை / கலை','Dance, music, arts'],['care','குழந்தை / முதியோர் பராமரிப்பு','Child or elder care']
+];
+const CERT_SKILL={tally:'tally',beauty:'hair',tailor:'tailoring',python:'python',digital:'office',english:'english',entre:'business'};
+const DOMAINS=[
+  {t:['ஆடை மற்றும் தையல்','Garments and Tailoring'],roles:['தையற்காரர், பூட்டிக் உதவியாளர், ஆடை மாற்றம்','Tailor, boutique assistant, alterations'],sk:['அளவு எடுத்தல், தையல், வெட்டுதல்','Measuring, stitching, cutting'],c:'tailor'},
+  {t:['அழகு மற்றும் நலவாழ்வு','Beauty and Wellness'],roles:['அழகுக்கலை நிபுணர், சிகை அலங்காரர், சலூன் உதவியாளர்','Beautician, hair stylist, salon assistant'],sk:['சருமம், முடி, ஒப்பனை, சுகாதாரம்','Skin, hair, makeup, hygiene'],c:'beauty'},
+  {t:['கணக்கு மற்றும் நிதி','Accounts and Finance'],roles:['கணக்கு உதவியாளர், பில்லிங், ஜிஎஸ்டி தரவு பதிவு','Accounts assistant, billing, GST data entry'],sk:['டேலி, எக்செல், கவனம்','Tally, Excel, attention to detail'],c:'tally'},
+  {t:['கணினி மற்றும் அலுவலகப் பணி','IT and Office Work'],roles:['தரவு பதிவாளர், அலுவலக உதவியாளர், இளநிலை நிரலாளர்','Data entry operator, office assistant, junior programmer'],sk:['தட்டச்சு, எம்எஸ் ஆபிஸ், பைதான்','Typing, MS Office, Python'],c:'digital'},
+  {t:['வாடிக்கையாளர் சேவை மற்றும் சில்லறை வணிகம்','Customer Service and Retail'],roles:['வரவேற்பாளர், அழைப்பு மைய உதவி, கடை உதவியாளர்','Front desk, call-centre support, shop assistant'],sk:['பேசும் ஆங்கிலம், பொறுமை, தமிழ்','Spoken English, patience, Tamil'],c:'english'},
+  {t:['சுயதொழில்','Self-employment'],roles:['சிறு கடை, வீட்டு உணவு, கைவினை, ஆன்லைன் விற்பனை','Small shop, home food, handicrafts, online selling'],sk:['திட்டமிடல், சேமிப்பு, சந்தைப்படுத்தல்','Planning, saving, marketing'],c:'entre'}
+];
+
+/* ---------- capabilities ---------- */
+let SM=null, DICT=null, DL=null;
+async function initCaps(){
+  try{ if(window.claude&&window.claude.use){
+    SM=await window.claude.use('sample').catch(()=>null);
+    DICT=await window.claude.use('dictation').catch(()=>null);
+    DL=await window.claude.use('downloads').catch(()=>null);
+  } }catch(e){}
+  setupDictation();
+  renderChrome();
+  if(!SM&&route().name==='') {}
+}
+function errText(e){
+  const c=e&&e.code;
+  if(c==='not_granted'||c==='sampling_disabled'||c==='not_declared'||c==='capability_disabled'||c==='capability_removed') return tp('errOff');
+  if(c==='rate_limited') return tp('errRate');
+  return tp('errGen');
+}
+function langInstr(){
+  if(S.lang==='ta') return 'Write entirely in simple, clear Tamil. Technical words may keep the English word in brackets.';
+  if(S.lang==='en') return 'Write in simple, clear English with short sentences.';
+  return 'Write in Tamil first, then give the same content in English. Put a line containing only --- between the Tamil part and the English part.';
+}
+function bothFieldInstr(){
+  if(S.lang==='ta') return 'Every text field is in simple Tamil.';
+  if(S.lang==='en') return 'Every text field is in simple English.';
+  return 'Every text field has the Tamil text, then " / ", then the English text.';
+}
+
+/* ---------- routing and chrome ---------- */
+const app=$('#app');
+function route(){const h=(location.hash||'').slice(1);const p=h.split('-');return {name:p[0]||'',a:p[1],b:p[2],raw:h};}
+let lastRaw=null;
+
+function renderChrome(){
+  const seg=$('#langseg');
+  seg.innerHTML=[['ta','தமிழ்'],['en','English'],['both',S.lang==='en'?'Both':'இரண்டும்']].map(x=>'<button type="button" data-act="lang" data-v="'+x[0]+'" aria-pressed="'+(S.lang===x[0])+'">'+x[1]+'</button>').join('');
+  const has=!!S.profile;
+  $('#nav').hidden=!has;
+  $('#fab').hidden=!has;
+  if(has){
+    const r=route().name;
+    const cur=(r==='my')?'my':(r==='profile'||r==='edit')?'profile':'home';
+    const items=[['home','home','nHome'],['my','book','nMy'],['profile','user','nProfile']];
+    $('#navin').innerHTML=items.map(i=>'<a href="#'+i[0]+'"'+(cur===i[0]?' aria-current="page"':'')+'>'+ic(i[1])+'<span>'+L(STR[i[2]])+'</span></a>').join('');
+    $('#fab').innerHTML=ic('chat')+'<span>'+LP(STR.helperShort)+'</span>';
+    $('#fab').setAttribute('aria-label',tp('helper'));
+  }
+  $('#sheet-t').textContent=tp('helper');
+  $('#chat-in').placeholder=tp('typeHere');
+  $('#send').innerHTML=ic('send'); $('#send').setAttribute('aria-label',tp('sendW'));
+  $('#sheet-x').innerHTML=ic('x');
+  $('#mic').innerHTML=ic('mic'); $('#mic').setAttribute('aria-label',tp('micOn'));
+  $('#mic').hidden=!DICT;
+  renderSugg();
+}
+
+function render(){
+  abortLesson();
+  const r=route();
+  let html='';
+  if(!S.profile){ html=formView(true); }
+  else{
+    switch(r.name){
+      case 'jobs': html=homeView('jobs'); break;
+      case 'my': html=myView(); break;
+      case 'profile': html=profileView(); break;
+      case 'edit': html=formView(false); break;
+      case 'c': html=courseView(r.a); break;
+      case 'l': html=lessonView(r.a,+r.b); break;
+      case 'q': html=quizView(r.a); break;
+      case 'cert': html=certView(r.a); break;
+      case 'home': case '': html=homeView('courses'); break;
+      default: html='<div class="card">'+t('notFound')+'</div><a class="btn" href="#home">'+t('goHome')+'</a>';
+    }
+  }
+  const keep={};
+  if(lastRaw===r.raw){app.querySelectorAll('input[id],select[id],textarea[id]').forEach(e=>{keep[e.id]=e.type==='checkbox'?e.checked:e.value;});}
+  app.innerHTML=html;
+  Object.keys(keep).forEach(id=>{const e=document.getElementById(id);if(e&&keep[id]!==''&&keep[id]!=null){if(e.type==='checkbox')e.checked=keep[id];else e.value=keep[id];}});
+  if(lastRaw!==r.raw){window.scrollTo(0,0);}
+  lastRaw=r.raw;
+  renderChrome();
+  afterRender(r);
+}
+window.addEventListener('hashchange',render);
+
+function afterRender(r){
+  if(!S.profile) return;
+  if(r.name==='c'){ const c=COURSE[r.a]; if(c&&c.g==='a'&&!S.cache.units[c.id]&&!UL.loading) loadUnits(c); }
+  if(r.name==='l'){ startLesson(r.a,+r.b); }
+}
+
+/* ---------- toast ---------- */
+let toastT=null;
+function toast(msg){const el=$('#toast');el.textContent=msg;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true;},3400);}
+
+/* ---------- forms ---------- */
+const GENDERS=[['trans','திருநர்','Transgender'],['tw','திருநங்கை','Transgender woman'],['tm','திருநம்பி','Transgender man'],['ix','இடைபாலினர்','Intersex'],['nb','இருமையற்றவர்','Non-binary'],['ns','சொல்ல விரும்பவில்லை','Prefer not to say']];
+const EDUS=[['0','பள்ளிக்குச் செல்லவில்லை','Not started school'],['5','5ஆம் வகுப்பு வரை','Up to Class 5'],['8','8ஆம் வகுப்பு வரை','Up to Class 8'],['10','10ஆம் வகுப்பு','Class 10'],['11','11ஆம் வகுப்பு','Class 11'],['12','12ஆம் வகுப்பு','Class 12'],['dip','டிப்ளமோ / ஐடிஐ','Diploma / ITI'],['deg','பட்டம் அல்லது மேல்','Degree or above']];
+const optLabel=(a)=>S.lang==='ta'?a[1]:S.lang==='en'?a[2]:a[1]+' / '+a[2];
+function genderLabel(v){const g=GENDERS.find(x=>x[0]===v);return g?optLabel(g):'';}
+function eduLabel(v){const g=EDUS.find(x=>x[0]===v);return g?optLabel(g):'';}
+function formView(isNew){
+  const p=S.profile||{};
+  return '<div class="card hero stack"><h1>'+t(isNew?'welcome':'editTitle')+'</h1>'+(isNew?'<p>'+t('welcomeSub')+'</p>':'')+'</div>'+
+  '<form id="pf" class="card stack" novalidate>'+
+   field('pf-name',t('fName'),'<input id="pf-name" name="name" autocomplete="name" maxlength="60" value="'+esc(p.name||'')+'" required>','eName0')+
+   field('pf-age',t('fAge'),'<input id="pf-age" inputmode="numeric" maxlength="2" value="'+esc(p.age||'')+'" required>','eAge0')+
+   field('pf-gender',t('fGender'),'<select id="pf-gender">'+GENDERS.map(g=>'<option value="'+g[0]+'"'+((p.gender||'trans')===g[0]?' selected':'')+'>'+esc(optLabel(g))+'</option>').join('')+'</select>')+
+   field('pf-phone',t('fPhone'),'<input id="pf-phone" inputmode="numeric" autocomplete="tel" maxlength="14" value="'+esc(p.phone||'')+'" required>','ePhone0')+
+   field('pf-edu',t('fEdu'),'<select id="pf-edu"><option value="">'+esc(tp('select'))+'</option>'+EDUS.map(g=>'<option value="'+g[0]+'"'+(p.edu===g[0]?' selected':'')+'>'+esc(optLabel(g))+'</option>').join('')+'</select>','eEdu0')+
+   field('pf-email',t('fEmail'),'<input id="pf-email" type="email" autocomplete="email" value="'+esc(p.email||'')+'">','eEmail0')+
+   field('pf-aadhaar',t('fAadhaar'),'<input id="pf-aadhaar" inputmode="numeric" maxlength="14" autocomplete="off" value="'+esc(p.aadhaar?fmtAadhaar(p.aadhaar):'')+'">','eAadhaar0')+
+   '<div class="note">'+t('privacy')+'</div>'+
+   '<button class="btn full" type="submit">'+t(isNew?'saveGo':'saveOnly')+'</button>'+
+   (isNew?'':'<a class="btn ghost full" href="#profile">'+t('cancel')+'</a>')+
+  '</form>';
+}
+function field(id,label,control,errId){return '<div class="field"><label for="'+id+'">'+label+'</label>'+control+(errId?'<div class="err" id="'+errId+'" role="alert"></div>':'')+'</div>';}
+function fmtAadhaar(d){return String(d).replace(/(\d{4})(?=\d)/g,'$1 ');}
+function maskAadhaar(d){return d?'XXXX XXXX '+String(d).slice(-4):tp('none');}
+function submitForm(){
+  const v=id=>(document.getElementById(id)||{}).value||'';
+  const setErr=(id,key)=>{const e=document.getElementById(id);if(e)e.textContent=key?tp(key):'';};
+  ['eName0','eAge0','ePhone0','eEdu0','eEmail0','eAadhaar0'].forEach(id=>setErr(id,null));
+  const name=v('pf-name').trim(), age=parseInt(v('pf-age'),10), phone=v('pf-phone').replace(/\D/g,''), edu=v('pf-edu'), email=v('pf-email').trim(), aad=v('pf-aadhaar').replace(/\D/g,'');
+  let ok=true,first=null;
+  const bad=(id,key,ctl)=>{setErr(id,key);if(ok){first=ctl;}ok=false;};
+  if(!name) bad('eName0','eName','pf-name');
+  if(!(age>=10&&age<=99)) bad('eAge0','eAge','pf-age');
+  if(phone.length>10&&phone.slice(0,2)==='91') {}
+  const ph=phone.length===12&&phone.slice(0,2)==='91'?phone.slice(2):phone;
+  if(ph.length!==10) bad('ePhone0','ePhone','pf-phone');
+  if(!edu) bad('eEdu0','eEdu','pf-edu');
+  if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) bad('eEmail0','eEmail','pf-email');
+  if(aad&&aad.length!==12) bad('eAadhaar0','eAadhaar','pf-aadhaar');
+  if(!ok){const f=document.getElementById(first);if(f)f.focus();return;}
+  const wasNew=!S.profile;
+  S.profile={name:name,age:age,gender:v('pf-gender')||'trans',phone:ph,edu:edu,email:email,aadhaar:aad};
+  save();
+  location.hash='#home';
+  if(wasNew) render();
+}
+
+/* ---------- home ---------- */
+function homeView(tab){
+  const p=S.profile;
+  const first=p.name.split(/\s+/)[0];
+  let h='<div class="card hero stack"><h1>'+t('hi')+', '+esc(first)+'</h1><p>'+t('hiSub')+'</p></div>';
+  h+='<div class="seg block" role="tablist">'+
+    '<button type="button" data-act="go" data-v="home" aria-pressed="'+(tab==='courses')+'">'+t('tCourses')+'</button>'+
+    '<button type="button" data-act="go" data-v="jobs" aria-pressed="'+(tab==='jobs')+'">'+t('tJobs')+'</button></div>';
+  h+= tab==='courses'?coursesSection():jobsSection();
+  return h;
+}
+function lessonsOf(c){return c.lessons||S.cache.units[c.id]||null;}
+function progOf(c){
+  const ls=lessonsOf(c);const p=S.prog[c.id];
+  return {done:p?p.done.length:0,total:ls?ls.length:0,cert:!!S.certs[c.id]};
+}
+function courseCard(c){
+  const pr=progOf(c);
+  let meta;
+  if(pr.cert) meta='<span class="pill good">'+ic('award')+' '+t('completed')+'</span>';
+  else if(pr.done>0&&pr.total) meta='<div class="bar" aria-hidden="true"><i style="width:'+Math.round(pr.done/pr.total*100)+'%"></i></div><span class="small muted">'+pr.done+'/'+pr.total+' '+esc(tp('lessonsW'))+'</span>';
+  else meta='<span class="pill soft">'+(pr.total?pr.total+' '+esc(tp('lessonsW')):t('notStarted'))+'</span>';
+  return '<a class="card stack" href="#c-'+c.id+'" style="gap:8px"><h3>'+L(c.name)+'</h3><p class="small muted">'+L(c.desc)+'</p><div class="stack" style="gap:6px">'+meta+'</div></a>';
+}
+function continueCard(){
+  let best=null;
+  COURSES.forEach(c=>{const p=S.prog[c.id];if(p&&p.last&&!S.certs[c.id]&&(!best||p.last>S.prog[best.id].last))best=c;});
+  if(!best) return '';
+  const pr=progOf(best);
+  const ls=lessonsOf(best);
+  const nxt=ls?Math.min(pr.done,ls.length-1):0;
+  const done=S.prog[best.id].done;
+  let n=0;if(ls){while(n<ls.length&&done.indexOf(n)>-1)n++;if(n>=ls.length)n=ls.length-1;}
+  return '<div class="card stack"><span class="tag">'+t('cont')+'</span><h3>'+L(best.name)+'</h3>'+(pr.total?'<div class="bar" aria-hidden="true"><i style="width:'+Math.round(pr.done/pr.total*100)+'%"></i></div>':'')+
+   '<a class="btn" href="#'+(ls?'l-'+best.id+'-'+n:'c-'+best.id)+'">'+t('resume')+'</a></div>';
+}
+function coursesSection(){
+  const cls=S.cls||10;
+  let h=continueCard();
+  h+='<section class="stack"><div><h2>'+t('gBoard')+'</h2><p class="muted small">'+t('gBoardSub')+'</p></div>'+
+    '<div class="chips" role="group" aria-label="Class">'+[10,11,12].map(n=>'<button class="chip" type="button" data-act="cls" data-v="'+n+'" aria-pressed="'+(cls===n)+'">'+esc(S.lang==='ta'?n+'ஆம் வகுப்பு':S.lang==='en'?'Class '+n:n+'ஆம் வகுப்பு / Class '+n)+'</button>').join('')+'</div>'+
+    '<div class="grid">'+COURSES.filter(c=>c.g==='a'&&c.cls===cls).map(courseCard).join('')+'</div>'+
+    '<a class="btn ghost" href="https://textbookcorp.tn.gov.in" target="_blank" rel="noopener">'+t('official')+'</a></section>';
+  h+='<section class="stack"><div><h2>'+t('gSkills')+'</h2><p class="muted small">'+t('gSkillsSub')+'</p></div><div class="grid">'+COURSES.filter(c=>c.g==='s').map(courseCard).join('')+'</div></section>';
+  return h;
+}
+
+/* ---------- jobs ---------- */
+function skillLabel(id){
+  if(id.slice(0,2)==='x:') return id.slice(2);
+  const s=SK.find(x=>x[0]===id);return s?(S.lang==='ta'?s[1]:S.lang==='en'?s[2]:s[1]+' / '+s[2]):id;
+}
+let JB={loading:false,err:'',ctl:null};
+function certSkills(){const out=[];Object.keys(S.certs).forEach(cid=>{if(CERT_SKILL[cid])out.push(cid);});return out;}
+function jobsSection(){
+  const sel=S.skills||[];
+  let h='<section class="card stack"><div><h2>'+t('jobsTitle')+'</h2><p class="muted small">'+t('jobsSub')+'</p></div>'+
+   '<div class="stack" style="gap:8px"><h3>'+t('skillsKnown')+'</h3><div class="chips">'+
+   SK.map(s=>'<button class="chip" type="button" data-act="skill" data-v="'+s[0]+'" aria-pressed="'+(sel.indexOf(s[0])>-1)+'">'+esc(skillLabel(s[0]))+'</button>').join('')+
+   sel.filter(x=>x.slice(0,2)==='x:').map(x=>'<button class="chip" type="button" data-act="skill" data-v="'+esc(x)+'" aria-pressed="true">'+esc(x.slice(2))+' ×</button>').join('')+
+   '</div></div>';
+  const cs=certSkills();
+  if(cs.length) h+='<div class="stack" style="gap:6px"><span class="tag">'+t('fromCerts')+'</span><div class="chips">'+cs.map(cid=>'<span class="pill good">'+ic('award')+' '+esc(LP(COURSE[cid].name))+'</span>').join('')+'</div></div>';
+  h+='<div class="field"><label for="sk-add">'+t('addSkill')+'</label><div class="row" style="flex-wrap:nowrap"><input id="sk-add" maxlength="40" style="flex:1;min-width:0;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)"><button class="btn small" type="button" data-act="addskill">'+ic('plus')+'<span>'+t('addBtn')+'</span></button></div></div>';
+  h+='<div class="stack" style="gap:8px"><h3>'+t('lookFor')+'</h3><div class="chips">'+[['job','wJob'],['self','wSelf'],['either','wEither']].map(x=>'<button class="chip" type="button" data-act="work" data-v="'+x[0]+'" aria-pressed="'+(S.work===x[0])+'">'+L(STR[x[1]])+'</button>').join('')+'</div></div>';
+  h+='<div class="field"><label for="jb-place">'+t('place')+'</label><input id="jb-place" maxlength="50" value="'+esc(S.place||'')+'"></div>';
+  h+='<button class="btn full" type="button" data-act="analyse"'+(JB.loading?' disabled':'')+'>'+(JB.loading?t('analysing'):t('analyse'))+'</button>';
+  h+='<div class="err" id="jb-err" role="alert">'+esc(JB.err)+'</div></section>';
+  h+='<div id="jb-res" class="stack">'+jobResultHTML()+'</div>';
+  h+='<section class="stack"><h2>'+t('explore')+'</h2><div class="grid">'+DOMAINS.map(d=>
+    '<div class="card stack" style="gap:8px"><h3>'+L(d.t)+'</h3><div><span class="tag">'+t('rolesW')+'</span><p class="small">'+L(d.roles)+'</p></div><div><span class="tag">'+t('skillsW')+'</span><p class="small">'+L(d.sk)+'</p></div><a class="btn ghost small" href="#c-'+d.c+'">'+t('takeW')+': '+esc(LP(COURSE[d.c].name))+'</a></div>').join('')+'</div></section>';
+  h+='<div class="note">'+t('support')+'</div><p class="small muted">'+t('jobsNote')+'</p>';
+  return h;
+}
+function jobResultHTML(){
+  const r=S.jobRes;if(!r) return '';
+  let h='<section class="card stack"><h2>'+t('matches')+'</h2>';
+  if(r.summary) h+='<p>'+esc(r.summary)+'</p>';
+  (r.matches||[]).forEach(m=>{
+    const high=String(m.fit||'').toLowerCase().indexOf('high')===0||String(m.fit||'').toLowerCase().indexOf('strong')===0;
+    h+='<div class="card stack" style="gap:6px;background:var(--bg)"><div class="row between"><h3>'+esc(m.title)+'</h3><span class="pill '+(high?'good':'soft')+' fit">'+t(high?'fitHigh':'fitMed')+'</span></div>'+
+      (m.domain?'<span class="tag">'+esc(m.domain)+'</span>':'')+(m.why?'<p class="small">'+esc(m.why)+'</p>':'')+
+      ((m.next&&m.next.length)?'<div><span class="tag">'+t('nextSteps')+'</span><ul class="small" style="margin:4px 0 0;padding-left:20px">'+m.next.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+'</div>';
+  });
+  const ln=(r.learn_next||[]).filter(x=>COURSE[x.course_id]);
+  if(ln.length) h+='<div class="stack" style="gap:8px"><h3>'+t('learnNext')+'</h3>'+ln.map(x=>'<a class="card" href="#c-'+esc(x.course_id)+'"><b>'+L(COURSE[x.course_id].name)+'</b>'+(x.reason?'<p class="small muted">'+esc(x.reason)+'</p>':'')+'</a>').join('')+'</div>';
+  h+='<p class="small muted">'+t('jobsNote')+'</p></section>';
+  return h;
+}
+async function analyseSkills(){
+  if(JB.loading) return;
+  const p=S.profile;
+  const sel=(S.skills||[]).map(skillLabelEn);
+  const cs=certSkills().map(cid=>COURSE[cid].name[1]);
+  if(!sel.length&&!cs.length){JB.err=tp('needSkill');render();return;}
+  const sm=SM; if(!sm){JB.err=tp('errOff');render();return;}
+  JB.loading=true;JB.err='';render();
+  const edu=(EDUS.find(x=>x[0]===p.edu)||[])[2]||'';
+  const ids=COURSES.filter(c=>c.g==='s').map(c=>c.id+' ('+c.name[1]+')').join('; ');
+  const prompt='You are a kind, practical career guide for transgender adults in Tamil Nadu, India. Be respectful and realistic.\n'+
+   'Learner: age '+p.age+', education: '+edu+'. Skills they know: '+(sel.join(', ')||'none listed')+'. Courses finished on KALVI: '+(cs.join(', ')||'none')+'. Looking for: '+({job:'a job',self:'self-employment',either:'a job or self-employment'}[S.work])+'. Place: '+(S.place||'Tamil Nadu')+'.\n'+
+   'Reply with only JSON of this shape: {"summary": string (2 sentences), "matches": [{"title": string, "domain": string, "fit": "High" or "Medium", "why": string (1-2 sentences), "next": [string, string]}], "learn_next": [{"course_id": string, "reason": string}]}.\n'+
+   'Give 3 to 5 matches that are realistic for these skills in Tamil Nadu, including self-employment when suitable. Do not mention salaries and do not claim there are vacancies. learn_next has 1 to 2 items and course_id must be one of: '+ids+'. Use only the id before the bracket.\n'+
+   bothFieldInstr()+' Keep the "fit" field exactly "High" or "Medium" in English.';
+  JB.ctl=new AbortController();
+  try{
+    const r=await sm.json(prompt,{signal:JB.ctl.signal});
+    if(r&&Array.isArray(r.matches)&&r.matches.length){
+      S.jobRes={summary:String(r.summary||''),matches:r.matches.slice(0,5).map(m=>({title:String(m.title||''),domain:String(m.domain||''),fit:String(m.fit||''),why:String(m.why||''),next:Array.isArray(m.next)?m.next.slice(0,3).map(String):[]})),learn_next:Array.isArray(r.learn_next)?r.learn_next.slice(0,2).map(x=>({course_id:String(x.course_id||'').split(' ')[0],reason:String(x.reason||'')})):[]};
+      save();
+    }else JB.err=tp('errGen');
+  }catch(e){ if(!e||e.code!=='cancelled') JB.err=errText(e); }
+  JB.loading=false;
+  if(route().name==='jobs'||route().name==='') render();
+}
+function skillLabelEn(id){if(id.slice(0,2)==='x:')return id.slice(2);const s=SK.find(x=>x[0]===id);return s?s[2]:id;}
+
+/* ---------- course ---------- */
+const UL={loading:false,cid:null,err:false};
+async function loadUnits(c){
+  const sm=SM;
+  if(!sm){UL.err=true;setUnitsFallback(c);return;}
+  UL.loading=true;UL.cid=c.id;UL.err=false;
+  const nm=SUBJ[c.subj][1];
+  try{
+    const r=await sm.json('Reply with only a JSON array of 6 to 8 objects {"ta": string, "en": string}: the main chapters or units of Tamil Nadu State Board (Samacheer Kalvi) Class '+c.cls+' '+nm+', in textbook order. Give each a short Tamil title and a short English title, under 8 words each.',{modelTier:'quick'});
+    const arr=(Array.isArray(r)?r:[]).filter(x=>x&&x.ta&&x.en).map(x=>[String(x.ta),String(x.en)]).slice(0,10);
+    if(arr.length>=3){S.cache.units[c.id]=arr;save();}else UL.err=true;
+  }catch(e){UL.err=true;}
+  UL.loading=false;
+  if(UL.err) setUnitsFallback(c);
+  if(route().name==='c'&&route().a===c.id) render();
+}
+function setUnitsFallback(c){ if(!S.cache.units[c.id]){ c._fallback=true; } }
+function lessonList(c){
+  const ls=lessonsOf(c);
+  if(ls) return ls;
+  if(c._fallback) return [STR.overview];
+  return null;
+}
+function courseView(id){
+  const c=COURSE[id];
+  if(!c) return '<div class="card">'+t('notFound')+'</div>';
+  const ls=lessonList(c);
+  const p=S.prog[c.id]||{done:[]};
+  let h='<a class="back" href="#home">'+ic('back')+'<span>'+t('back')+'</span></a>'+
+   '<div class="card hero stack"><span class="tag">'+t('course')+'</span><h1>'+L(c.name)+'</h1><p>'+L(c.desc)+'</p></div>';
+  if(c.g==='a') h+='<div class="note">'+t('aiNote')+'</div>';
+  if(!ls){
+    h+='<div class="card">'+t('loadingUnits')+'</div>';
+    return h;
+  }
+  if(c._fallback&&!S.cache.units[c.id]&&c.g==='a') h+='<div class="note warn">'+t('unitsFail')+' <button class="btn small ghost" type="button" data-act="retryunits" data-v="'+c.id+'">'+t('retry')+'</button></div>';
+  const done=p.done.filter(n=>n<ls.length).length;
+  h+='<div class="card stack" style="gap:8px"><div class="row between"><b>'+t('progress')+'</b><span class="small muted">'+done+'/'+ls.length+'</span></div><div class="bar" aria-hidden="true"><i style="width:'+Math.round(done/ls.length*100)+'%"></i></div></div>';
+  h+='<ul class="lessons">'+ls.map((l,i)=>{const d=p.done.indexOf(i)>-1;return '<li><a href="#l-'+c.id+'-'+i+'"><span class="dot'+(d?' done':'')+'">'+(d?ic('check'):(i+1))+'</span><span>'+L(l)+'</span></a></li>';}).join('')+'</ul>';
+  const unlocked=done>=ls.length;
+  const cert=S.certs[c.id];
+  h+='<div class="card stack"><h2>'+t('finalQuiz')+'</h2>'+
+   (cert?'<span class="pill good">'+ic('award')+' '+t('certEarned')+'</span><a class="btn" href="#cert-'+c.id+'">'+t('viewCert')+'</a>':'')+
+   (unlocked?'<p class="muted small">'+t('quizReady')+'</p><a class="btn'+(cert?' ghost':'')+'" href="#q-'+c.id+'">'+t('startQuiz')+'</a>':'<p class="muted small">'+ic('lock')+' '+t('quizLocked')+'</p>')+'</div>';
+  if(c.g==='a') h+='<a class="btn ghost" href="https://textbookcorp.tn.gov.in" target="_blank" rel="noopener">'+t('official')+'</a>';
+  return h;
+}
+
+/* ---------- lesson ---------- */
+const LC={ctl:null,key:null,text:'',busy:false};
+function abortLesson(){if(LC.ctl){try{LC.ctl.abort();}catch(e){}LC.ctl=null;}LC.busy=false;}
+function lessonView(cid,n){
+  const c=COURSE[cid];
+  if(!c) return '<div class="card">'+t('notFound')+'</div>';
+  const ls=lessonList(c);
+  if(!ls) return '<a class="back" href="#c-'+cid+'">'+ic('back')+'<span>'+t('back')+'</span></a><div class="card">'+t('loadingUnits')+'</div>';
+  const l=ls[n];
+  if(!l) return '<div class="card">'+t('notFound')+'</div><a class="btn" href="#c-'+cid+'">'+t('toCourse')+'</a>';
+  const done=(S.prog[cid]&&S.prog[cid].done.indexOf(n)>-1);
+  return '<a class="back" href="#c-'+cid+'">'+ic('back')+'<span>'+L(c.name)+'</span></a>'+
+   '<div class="card stack"><span class="tag">'+(n+1)+' / '+ls.length+'</span><h1>'+L(l)+'</h1>'+
+   '<div id="lbody" class="lesson" aria-live="polite"><p class="muted">'+t('writing')+'</p></div>'+
+   '<div class="row"><button class="btn ghost small" type="button" data-act="listen">'+ic('speaker')+'<span>'+t('listen')+'</span></button>'+
+   '<button class="btn ghost small" type="button" data-act="askabout" data-c="'+cid+'" data-n="'+n+'">'+ic('chat')+'<span>'+t('askHelper')+'</span></button>'+
+   '<button class="btn ghost small" id="lstop" type="button" data-act="lstop" hidden>'+ic('stop')+'<span>'+t('stop')+'</span></button></div></div>'+
+   '<button class="btn full" type="button" data-act="done" data-c="'+cid+'" data-n="'+n+'">'+ic('check')+'<span>'+(done?t('next'):t('markDone'))+'</span></button>'+
+   (c.g==='a'?'<div class="note">'+t('aiNote')+'</div>':'');
+}
+function fmtLesson(text){
+  const parts=String(text).split(/\n\s*-{3,}\s*\n/);
+  return parts.map(p=>'<div class="lblock">'+p.trim().split(/\n{2,}/).map(x=>'<p>'+esc(x.trim())+'</p>').join('')+'</div>').join('');
+}
+async function startLesson(cid,n){
+  const c=COURSE[cid];if(!c)return;
+  const ls=lessonList(c);if(!ls||!ls[n])return;
+  const el=$('#lbody');if(!el)return;
+  const key=cid+':'+n+':'+S.lang;
+  LC.key=key;
+  const cached=S.cache.lessons[key];
+  if(cached){LC.text=cached;el.innerHTML=fmtLesson(cached);return;}
+  const sm=SM;
+  if(!sm){el.innerHTML='<div class="note warn">'+t('helperOff')+'</div>';return;}
+  LC.ctl=new AbortController();LC.busy=true;LC.text='';
+  const stopb=$('#lstop');if(stopb)stopb.hidden=false;
+  const ctl=LC.ctl;
+  const lvl=c.g==='a'?(' for Tamil Nadu State Board (Samacheer Kalvi) Class '+c.cls+' '+SUBJ[c.subj][1]):'';
+  const prompt='You are a patient teacher for an adult learner in Tamil Nadu who may have had little schooling. Teach this lesson: "'+ls[n][1]+'" from the course "'+c.name[1]+'"'+lvl+'.\n'+
+    langInstr()+'\nUse short sentences and everyday examples from life in Tamil Nadu. Structure: a short introduction of 2 sentences; then 3 to 5 key points, each on its own line starting with "• "; then one worked example or practice tip; then a one-line summary. Maximum 200 words for each language. Plain text only, no markdown symbols such as ** or #.';
+  try{
+    const r=await sm(prompt,{signal:ctl.signal,onText:({text})=>{const e=$('#lbody');if(e&&LC.key===key){LC.text=text;e.innerHTML=fmtLesson(text);}}});
+    LC.text=r.text;
+    const e=$('#lbody');if(e&&LC.key===key)e.innerHTML=fmtLesson(r.text)+(r.truncated?'<p class="small muted">…</p>':'');
+    S.cache.lessons[key]=r.text;
+    const ks=Object.keys(S.cache.lessons);if(ks.length>60){delete S.cache.lessons[ks[0]];}
+    save();
+  }catch(e){
+    const el2=$('#lbody');
+    if(el2&&LC.key===key&&(!e||e.code!=='cancelled')){
+      el2.innerHTML=(e&&e.text?fmtLesson(e.text):'')+'<div class="note warn">'+esc(errText(e))+'</div><button class="btn small ghost" type="button" data-act="retrylesson" data-c="'+cid+'" data-n="'+n+'">'+t('retry')+'</button>';
+    }
+  }
+  LC.busy=false;
+  const s2=$('#lstop');if(s2)s2.hidden=true;
+}
+
+/* ---------- quiz ---------- */
+let QZ=null;
+const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
+function buildAuthored(c){
+  return shuffle(c.quiz).map(q=>{
+    const order=shuffle(q.o.map((o,i)=>i));
+    return {q:q.q,opts:order.map(i=>q.o[i]),ans:order.indexOf(q.a),why:null};
+  });
+}
+function startQuiz(cid){
+  const c=COURSE[cid];
+  QZ={cid:cid,items:[],i:0,picked:null,score:0,done:false,loading:false,err:''};
+  if(c.quiz){QZ.items=buildAuthored(c);return;}
+  const sm=SM;
+  if(!sm){QZ.err=tp('errOff');return;}
+  QZ.loading=true;
+  const ls=lessonList(c)||[];
+  const topics=ls.map(l=>l[1]).join('; ');
+  const prompt='Make a 5-question multiple-choice quiz for an adult learner on the course "'+c.name[1]+'" (Tamil Nadu State Board, Samacheer Kalvi, Class '+c.cls+' '+SUBJ[c.subj][1]+'). Topics: '+topics+'.\n'+
+    'Reply with only a JSON array of 5 objects: {"q": string, "options": [4 strings], "answer": number 0-3, "why": string (one short sentence)}. Mix easy and medium questions. Vary which option is correct. '+bothFieldInstr();
+  sm.json(prompt,{cache:false}).then(r=>{
+    const items=(Array.isArray(r)?r:[]).filter(x=>x&&x.q&&Array.isArray(x.options)&&x.options.length===4&&Number.isInteger(x.answer)&&x.answer>=0&&x.answer<4).slice(0,5);
+    if(items.length>=3){
+      QZ.items=items.map(x=>{const order=shuffle([0,1,2,3]);return {q:String(x.q),opts:order.map(i=>String(x.options[i])),ans:order.indexOf(x.answer),why:x.why?String(x.why):null};});
+    }else QZ.err=tp('quizFail');
+  }).catch(e=>{QZ.err=errText(e);}).then(()=>{if(QZ)QZ.loading=false;if(route().name==='q')render();});
+}
+const fmt=x=>Array.isArray(x)?L(x):esc(x);
+function quizView(cid){
+  const c=COURSE[cid];
+  if(!c) return '<div class="card">'+t('notFound')+'</div>';
+  const ls=lessonList(c);
+  const done=ls?(S.prog[cid]?S.prog[cid].done.filter(n=>n<ls.length).length:0):0;
+  const back='<a class="back" href="#c-'+cid+'">'+ic('back')+'<span>'+t('toCourse')+'</span></a>';
+  if(!ls||done<ls.length) return back+'<div class="card stack"><h1>'+t('finalQuiz')+'</h1><p>'+ic('lock')+' '+t('quizLocked')+'</p><a class="btn" href="#c-'+cid+'">'+t('toCourse')+'</a></div>';
+  if(!QZ||QZ.cid!==cid) startQuiz(cid);
+  if(QZ.loading) return back+'<div class="card"><p>'+t('quizLoading')+'</p></div>';
+  if(QZ.err||!QZ.items.length) return back+'<div class="card stack"><p>'+t('quizFail')+'</p><p class="small muted">'+esc(QZ.err)+'</p><button class="btn" type="button" data-act="restartquiz" data-c="'+cid+'">'+t('retry')+'</button></div>';
+  if(QZ.done){
+    const total=QZ.items.length,pct=Math.round(QZ.score/total*100),ok=pct>=60;
+    return back+'<div class="card stack"><h1>'+t('score')+': '+QZ.score+'/'+total+' ('+pct+'%)</h1>'+
+      '<div class="note'+(ok?'':' warn')+'">'+t(ok?'passed':'failed')+'</div>'+
+      (ok?'<a class="btn" href="#cert-'+cid+'">'+ic('award')+'<span>'+t('viewCert')+'</span></a>':'')+
+      '<button class="btn ghost" type="button" data-act="restartquiz" data-c="'+cid+'">'+t('again')+'</button>'+
+      (ok?'':'<a class="btn ghost" href="#c-'+cid+'">'+t('toCourse')+'</a>')+'</div>';
+  }
+  const it=QZ.items[QZ.i];
+  const answered=QZ.picked!==null;
+  let h=back+'<div class="card stack"><div class="row between"><span class="tag">'+esc(LP(STR.qOf))+' '+(QZ.i+1)+' / '+QZ.items.length+'</span><span class="small muted">'+L(c.name)+'</span></div>'+
+    '<div class="bar" aria-hidden="true"><i style="width:'+Math.round(QZ.i/QZ.items.length*100)+'%"></i></div>'+
+    '<h2>'+fmt(it.q)+'</h2><div class="stack" style="gap:8px">'+
+    it.opts.map((o,i)=>{
+      let cls='opt';
+      if(answered){if(i===it.ans)cls+=' ok';else if(i===QZ.picked)cls+=' bad';}
+      return '<button class="'+cls+'" type="button" data-act="pick" data-i="'+i+'"'+(answered?' disabled':'')+'><b>'+'ABCD'[i]+'</b><span>'+fmt(o)+'</span></button>';
+    }).join('')+'</div>';
+  if(answered){
+    h+='<div class="note">'+(QZ.picked===it.ans?'<b>'+t('right')+'</b>':t('wrong'))+(it.why?'<p class="small" style="margin-top:6px">'+esc(it.why)+'</p>':'')+'</div>'+
+      '<button class="btn" type="button" data-act="qnext">'+t(QZ.i+1>=QZ.items.length?'seeResult':'next')+'</button>';
+  }
+  return h+'</div>';
+}
+function finishQuiz(){
+  QZ.done=true;
+  const total=QZ.items.length,pct=Math.round(QZ.score/total*100);
+  const p=S.prog[QZ.cid]||(S.prog[QZ.cid]={done:[],last:0});
+  p.last=Date.now();
+  if(pct>=60&&!S.certs[QZ.cid]){
+    const id='KAL-'+Math.random().toString(36).slice(2,8).toUpperCase()+'-'+new Date().getFullYear();
+    S.certs[QZ.cid]={id:id,date:new Date().toISOString(),score:QZ.score,total:total,name:S.profile.name};
+  }else if(pct>=60&&S.certs[QZ.cid]){
+    if(QZ.score/total>S.certs[QZ.cid].score/S.certs[QZ.cid].total){S.certs[QZ.cid].score=QZ.score;S.certs[QZ.cid].total=total;}
+  }
+  save();
+}
+
+/* ---------- certificate ---------- */
+function dateText(iso){try{return new Date(iso).toLocaleDateString(S.lang==='en'?'en-IN':'ta-IN',{day:'numeric',month:'long',year:'numeric'});}catch(e){return iso.slice(0,10);}}
+function certView(cid){
+  const c=COURSE[cid],ct=S.certs[cid];
+  if(!c||!ct) return '<div class="card stack"><p>'+t('notFound')+'</p><a class="btn" href="#c-'+esc(cid||'')+'">'+t('toCourse')+'</a></div>';
+  return '<a class="back" href="#c-'+cid+'">'+ic('back')+'<span>'+t('toCourse')+'</span></a>'+
+   '<div class="cert"><div class="bands"></div><div class="brand" style="justify-content:center;margin-top:8px"><b style="font-size:1.6rem;color:#4a3fb0">KALVI</b><span style="color:#5d5a73">கல்வி</span></div>'+
+   '<h1>'+t('certTitle')+'</h1>'+
+   '<p style="margin-top:12px">'+t('certThat')+'</p>'+
+   '<div class="who">'+esc(ct.name)+'</div>'+
+   '<p>'+t('certDid')+'</p>'+
+   '<p class="ctitle" style="margin-top:6px">'+L(c.name)+'</p>'+
+   '<p class="meta">'+esc(LP(STR.score))+': '+ct.score+'/'+ct.total+' · '+esc(LP(STR.date))+': '+esc(dateText(ct.date))+'<br>'+esc(LP(STR.certId))+' '+esc(ct.id)+'</p>'+
+   '<p class="meta" style="margin-top:10px;font-size:.8rem">'+t('certNote')+'</p></div>'+
+   '<button class="btn full" type="button" data-act="savecert" data-c="'+cid+'">'+ic('download')+'<span>'+t('saveImg')+'</span></button>';
+}
+async function saveCert(cid){
+  const c=COURSE[cid],ct=S.certs[cid];if(!c||!ct)return;
+  /* standalone: DL may be null */
+  try{await document.fonts.load("700 40px 'Noto Sans Tamil'",'அ');await document.fonts.load("700 40px 'Space Grotesk'",'A');}catch(e){}
+  const W=1400,H=990,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const x=cv.getContext('2d');
+  const F="'Space Grotesk','Noto Sans Tamil','Inter',sans-serif";
+  x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+  x.strokeStyle='#4a3fb0';x.lineWidth=16;x.strokeRect(24,24,W-48,H-48);
+  const cols=['#5bcefa','#f5a9b8','#e8e6f2','#f5a9b8','#5bcefa'],ws=[.25,.25,.1,.15,.25];
+  let px=40;cols.forEach((cl,i)=>{x.fillStyle=cl;const w=(W-80)*ws[i];x.fillRect(px,40,w,16);px+=w;});
+  x.textAlign='center';
+  const line=(txt,y,size,wt,col)=>{x.font=wt+' '+size+'px '+F;x.fillStyle=col;x.fillText(txt,W/2,y);};
+  line('KALVI  கல்வி',130,54,700,'#4a3fb0');
+  line('நிறைவுச் சான்றிதழ்',210,44,700,'#1c1a2e');
+  line('Certificate of Completion',260,30,500,'#5d5a73');
+  line('இதன்மூலம் சான்றளிக்கப்படுகிறது · This is to certify that',340,26,400,'#5d5a73');
+  let nm=ct.name,sz=84;x.font='700 '+sz+'px '+F;while(x.measureText(nm).width>W-240&&sz>36){sz-=4;x.font='700 '+sz+'px '+F;}
+  line(nm,450,sz,700,'#1c1a2e');
+  x.fillStyle='#f5a9b8';x.fillRect(W/2-380,478,760,5);
+  line('வெற்றிகரமாக முடித்தவர் · has successfully completed',545,26,400,'#5d5a73');
+  line(c.name[0],625,44,700,'#1c1a2e');
+  line(c.name[1],680,36,500,'#1c1a2e');
+  line('மதிப்பெண் / Score: '+ct.score+'/'+ct.total+'      தேதி / Date: '+dateText(ct.date),780,26,500,'#5d5a73');
+  line('சான்று எண் / Certificate no. '+ct.id,825,24,500,'#5d5a73');
+  line('இது கல்வி தளத்தின் நிறைவுச் சான்று; அரசு சான்றிதழ் அல்ல. · A KALVI learning completion proof, not a government certificate.',900,20,400,'#5d5a73');
+  const blob=await new Promise(res=>cv.toBlob(res,'image/png'));
+  if(!blob){toast(tp('errGen'));return;}
+  if(DL){
+    try{await DL.save({filename:'KALVI-certificate-'+ct.id+'.png',data:blob});toast(tp('savedOk'));}
+    catch(e){if(e&&e.code!=='declined')toast(tp('noSave'));}
+  }else{
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='KALVI-certificate-'+ct.id+'.png';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast(tp('savedOk'));
+  }
+}
+
+/* ---------- my courses and profile ---------- */
+function startedCourses(){return COURSES.filter(c=>{const p=S.prog[c.id];return (p&&(p.done.length||p.last))||S.certs[c.id];});}
+function myList(){
+  const st=startedCourses();
+  if(!st.length) return '<div class="card stack"><p>'+t('myEmpty')+'</p><a class="btn" href="#home">'+t('goHome')+'</a></div>';
+  const ip=st.filter(c=>!S.certs[c.id]),dn=st.filter(c=>S.certs[c.id]);
+  let h='';
+  if(ip.length) h+='<section class="stack"><h2>'+t('inProgress')+'</h2><div class="grid">'+ip.map(courseCard).join('')+'</div></section>';
+  if(dn.length) h+='<section class="stack"><h2>'+t('doneList')+'</h2><div class="grid">'+dn.map(c=>courseCard(c)+'').join('')+'</div></section>';
+  return h;
+}
+function myView(){return '<h1>'+t('nMy')+'</h1>'+myList();}
+let CLR=false;
+function profileView(){
+  const p=S.profile,tab=S.ptab||'about';
+  const st=startedCourses().length,dn=Object.keys(S.certs).length;
+  let h='<div class="card hero row" style="flex-wrap:nowrap;gap:14px"><div style="width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font-family:var(--font-display);font-size:1.5rem;font-weight:700;flex:none">'+esc(p.name.trim().charAt(0).toUpperCase())+'</div>'+
+   '<div style="min-width:0"><h1>'+esc(p.name)+'</h1><p class="small muted">'+st+' '+esc(tp('stats'))+' · '+dn+' '+esc(tp('statsCert'))+'</p></div></div>';
+  h+='<div class="seg block" role="tablist">'+[['about','pAbout'],['details','pDetails'],['courses','pCourses']].map(x=>'<button type="button" data-act="ptab" data-v="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+L(STR[x[1]])+'</button>').join('')+'</div>';
+  if(tab==='about'){
+    h+='<div class="card stack"><div class="field"><label for="about">'+t('pAbout')+'</label><textarea id="about" maxlength="600" placeholder="'+esc(tp('aboutHint'))+'">'+esc(S.about||'')+'</textarea></div><button class="btn" type="button" data-act="saveabout">'+t('saveOnly')+'</button></div>';
+  }else if(tab==='details'){
+    h+='<div class="card"><dl style="margin:0">'+
+      kv('fName',esc(p.name))+kv('fAge',esc(p.age))+kv('fGender',esc(genderLabel(p.gender)))+kv('fPhone',esc(p.phone))+kv('fEdu',esc(eduLabel(p.edu)))+
+      kv('fEmail',p.email?esc(p.email):esc(tp('none')))+kv('fAadhaar',esc(maskAadhaar(p.aadhaar)))+'</dl></div>'+
+      '<a class="btn" href="#edit">'+t('edit')+'</a>';
+    h+=CLR?'<div class="card stack"><p>'+t('clearSure')+'</p><div class="row"><button class="btn" type="button" data-act="clearyes" style="background:var(--bad);border-color:var(--bad);color:#fff">'+t('yesRemove')+'</button><button class="btn ghost" type="button" data-act="clearno">'+t('cancel')+'</button></div></div>':
+      '<button class="btn ghost" type="button" data-act="clearask">'+t('clearAll')+'</button>';
+  }else{
+    h+=myList();
+  }
+  return h;
+}
+function kv(k,v){return '<div class="kv"><dt>'+t(k)+'</dt><dd>'+v+'</dd></div>';}
+
+/* ---------- voice out ---------- */
+let VOICES=[];
+function loadVoices(){if(window.speechSynthesis)VOICES=window.speechSynthesis.getVoices()||[];}
+if(typeof window!=='undefined'&&window.speechSynthesis){
+  loadVoices();
+  if(window.speechSynthesis.onvoiceschanged!==undefined)window.speechSynthesis.onvoiceschanged=loadVoices;
+}
+function speak(text){
+  try{
+    const ss=window.speechSynthesis;
+    if(!ss||!window.SpeechSynthesisUtterance){toast(tp('noVoice'));return;}
+    ss.cancel();
+    const lines=String(text).split(/\n+/).map(s=>s.replace(/^[•\-\s]+/,'').trim()).filter(l=>l&&!/^-{3,}$/.test(l));
+    const voices=VOICES.length?VOICES:(ss.getVoices()||[]);
+    let missing=false;
+    lines.forEach(l=>{
+      const ta=/[஀-௿]/.test(l),lang=ta?'ta-IN':'en-IN';
+      const u=new SpeechSynthesisUtterance(l);u.lang=lang;u.rate=.92;
+      const v=voices.find(x=>x.lang.replace('_','-').toLowerCase()===lang.toLowerCase())||voices.find(x=>x.lang.toLowerCase().indexOf(lang.slice(0,2))===0);
+      if(v)u.voice=v;else if(ta)missing=true;
+      ss.speak(u);
+    });
+    if(missing)toast(tp('noTaVoice'));
+  }catch(e){toast(tp('noVoice'));}
+}
+
+/* ---------- helper chat ---------- */
+const CH={turns:[],busy:false,ctl:null,open:false,started:false};
+function renderSugg(){
+  const box=$('#sugg');if(!box)return;
+  box.innerHTML=['s1','s2','s3','s4'].map(k=>'<button class="chip" type="button" data-act="sugg" data-v="'+k+'">'+esc(tp(k))+'</button>').join('');
+}
+function addMsg(kind,text){
+  const d=document.createElement('div');d.className='m '+kind;d.textContent=text;
+  if(kind==='bot'){const b=document.createElement('button');b.type='button';b.className='spk';b.dataset.act='speakmsg';b.innerHTML=ic('speaker')+'<span></span>';b.lastChild.textContent=tp('listen');b.hidden=true;d.appendChild(b);}
+  $('#msgs').appendChild(d);$('#msgs').scrollTop=$('#msgs').scrollHeight;return d;
+}
+function setBot(d,text){
+  let n=d.firstChild;
+  if(n&&n.nodeType===3)n.nodeValue=text;else d.insertBefore(document.createTextNode(text),d.firstChild);
+  $('#msgs').scrollTop=$('#msgs').scrollHeight;
+}
+function openChat(prefill){
+  CH.open=true;$('#sheet').hidden=false;$('#scrim').hidden=false;
+  if(!CH.started){CH.started=true;addMsg('bot',SM?tp('hello'):tp('helperOff'));const b=$('#msgs .spk');if(b&&SM)b.hidden=false;}
+  if(prefill){$('#chat-in').value=prefill;}
+  setTimeout(()=>{try{$('#chat-in').focus();}catch(e){}},50);
+}
+function closeChat(){CH.open=false;$('#sheet').hidden=true;$('#scrim').hidden=true;if(CH.ctl){try{CH.ctl.abort();}catch(e){}}}
+function contextText(){
+  const r=route();let s='Home screen';
+  if(r.name==='jobs')s='Jobs screen (skills box and career matches)';
+  else if(r.name==='my')s='My Courses screen';
+  else if(r.name==='profile')s='Profile screen';
+  else if(r.name==='c'&&COURSE[r.a])s='Course page: '+COURSE[r.a].name[1];
+  else if(r.name==='l'&&COURSE[r.a]){const ls=lessonList(COURSE[r.a])||[];const l=ls[+r.b];s='Lesson "'+(l?l[1]:'')+'" in course '+COURSE[r.a].name[1]+(LC.text?'. Lesson text shown to learner: '+LC.text.slice(0,1500):'');}
+  else if(r.name==='q'&&COURSE[r.a])s='Quiz for course '+COURSE[r.a].name[1];
+  else if(r.name==='cert')s='Certificate screen';
+  return s;
+}
+function rules(){
+  const p=S.profile||{};
+  return 'You are the KALVI Helper inside KALVI, a free learning website for transgender people in Tamil Nadu, India. The learner is '+(p.name?p.name.split(/\s+/)[0]:'a learner')+'. Be warm, respectful and encouraging. Use short, simple sentences. '+langInstr()+
+   ' You help with: how to use the site (Home has Courses and Jobs; My Courses shows progress; Profile has details and About me; every course ends with a quiz and a completion certificate that carries the learner\'s name), explaining lessons step by step, quiz practice, spoken English practice, and career guidance. '+
+   'Never ask for Aadhaar, passwords, OTP or bank details; if the learner shares them, gently tell them not to. Do not give medical, legal or money decisions as certain; suggest a doctor, lawyer or bank counsellor. If asked about Tamil Nadu government schemes and you are not sure, say so and suggest the district Social Welfare office. Keep each answer under 150 words per language. Plain text only, no markdown symbols. Current screen: '+contextText()+'.';
+}
+async function ask(text){
+  text=String(text||'').trim();
+  if(!text||CH.busy)return;
+  if(!SM){addMsg('me',text);addMsg('bot',tp('helperOff'));return;}
+  addMsg('me',text);CH.turns.push({role:'user',content:text});
+  $('#chat-in').value='';
+  const bub=addMsg('bot',tp('thinking'));
+  CH.busy=true;CH.ctl=new AbortController();
+  $('#send').disabled=true;
+  try{
+    const turns=CH.turns.slice(-10);
+    const r=await SM([{role:'user',content:rules()}].concat(turns),{cache:false,modelTier:'quick',signal:CH.ctl.signal,onText:({text})=>setBot(bub,text)});
+    setBot(bub,r.text);CH.turns.push({role:'assistant',content:r.text});
+    const b=bub.querySelector('.spk');if(b)b.hidden=false;
+  }catch(e){
+    if(e&&e.code==='cancelled'){bub.remove();}
+    else setBot(bub,(e&&e.text?e.text+'\n\n':'')+errText(e));
+  }
+  CH.busy=false;$('#send').disabled=false;
+}
+
+/* ---------- dictation ---------- */
+function setupDictation(){
+  if(!DICT||setupDictation.done)return;setupDictation.done=true;
+  const mic=$('#mic'),inp=$('#chat-in'),part=$('#partial');
+  DICT.onPartial(e=>{part.textContent=e.text||'';});
+  DICT.onFinal(e=>{inp.value=(inp.value?inp.value:'')+(inp.value?e.text:e.text.replace(/^\s+/,''));part.textContent='';});
+  DICT.onState(e=>{mic.classList.toggle('on',e.state==='listening'||e.state==='starting');if(e.state==='idle'){part.textContent='';
+    if(e.reason==='unavailable'){toast(tp('noTaMic'));}}});
+}
+function toggleMic(){
+  if(!DICT){toast(tp('noMic'));return;}
+  if(DICT.active()){DICT.stop().catch(()=>{});return;}
+  const opts=S.lang==='ta'?{language:'ta'}:undefined;
+  DICT.start(opts).catch(e=>{
+    if(!e)return;
+    if(e.code==='unavailable'){toast(S.lang==='ta'?tp('noTaMic'):tp('noMic'));}
+    else if(e.code==='not_granted'){toast(tp('noMic'));}
+  });
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(ev){
+  const b=ev.target.closest('[data-act]');
+  if(!b)return;
+  const a=b.dataset.act,v=b.dataset.v;
+  switch(a){
+    case 'lang': S.lang=v;save();render();break;
+    case 'go': location.hash='#'+v;break;
+    case 'cls': S.cls=+v;save();render();break;
+    case 'ptab': S.ptab=v;save();render();break;
+    case 'skill': {const i=S.skills.indexOf(v);if(i>-1)S.skills.splice(i,1);else S.skills.push(v);save();render();break;}
+    case 'addskill': {const el=$('#sk-add');const val=(el.value||'').trim().slice(0,40);if(val){const id='x:'+val;if(S.skills.indexOf(id)<0)S.skills.push(id);save();el.value='';render();}break;}
+    case 'work': S.work=v;save();render();break;
+    case 'analyse': S.place=($('#jb-place')||{}).value||'';save();analyseSkills();break;
+    case 'retryunits': {const c=COURSE[v];if(c){c._fallback=false;delete S.cache.units[c.id];loadUnits(c);render();}break;}
+    case 'done': {
+      const c=COURSE[b.dataset.c],n=+b.dataset.n;const ls=lessonList(c)||[];
+      const p=S.prog[c.id]||(S.prog[c.id]={done:[],last:0});
+      if(p.done.indexOf(n)<0){p.done.push(n);toast(tp('lessonDone'));}
+      p.last=Date.now();save();
+      location.hash=(n+1<ls.length)?'#l-'+c.id+'-'+(n+1):'#c-'+c.id;
+      break;
+    }
+    case 'listen': speak(LC.text||'');break;
+    case 'lstop': abortLesson();break;
+    case 'retrylesson': startLesson(b.dataset.c,+b.dataset.n);break;
+    case 'askabout': {const c=COURSE[b.dataset.c];const ls=lessonList(c)||[];const l=ls[+b.dataset.n];openChat((S.lang==='ta'?'இந்தப் பாடத்தை எளிமையாக விளக்குங்கள்: ':'Explain this lesson simply: ')+(l?(S.lang==='ta'?l[0]:l[1]):''));break;}
+    case 'pick': {if(QZ&&QZ.picked===null){QZ.picked=+b.dataset.i;if(QZ.picked===QZ.items[QZ.i].ans)QZ.score++;render();}break;}
+    case 'qnext': {QZ.i++;QZ.picked=null;if(QZ.i>=QZ.items.length)finishQuiz();render();break;}
+    case 'restartquiz': {const cid=b.dataset.c;QZ=null;render();break;}
+    case 'savecert': saveCert(b.dataset.c);break;
+    case 'saveabout': S.about=($('#about')||{}).value||'';save();toast(tp('savedOk'));break;
+    case 'clearask': CLR=true;render();break;
+    case 'clearno': CLR=false;render();break;
+    case 'clearyes': try{localStorage.removeItem(KEY);}catch(e){} S={profile:null,lang:S.lang,cls:10,ptab:'about',about:'',prog:{},certs:{},skills:[],work:'either',place:'',jobRes:null,cache:{units:{},lessons:{}}};CLR=false;QZ=null;location.hash='';render();break;
+    case 'sugg': {const k=v;const txt=tp(k);ask(txt);break;}
+    case 'speakmsg': {const m=b.closest('.m');if(m)speak(m.firstChild?m.firstChild.nodeValue:'');break;}
+  }
+});
+document.addEventListener('submit',function(ev){
+  if(ev.target&&ev.target.id==='pf'){ev.preventDefault();submitForm();}
+});
+document.addEventListener('input',function(ev){
+  const e=ev.target;
+  if(e&&(e.id==='pf-aadhaar')){const d=e.value.replace(/\D/g,'').slice(0,12);e.value=fmtAadhaar(d);}
+  if(e&&e.id==='pf-phone'){e.value=e.value.replace(/[^\d+\s]/g,'');}
+  if(e&&e.id==='pf-age'){e.value=e.value.replace(/\D/g,'').slice(0,2);}
+});
+$('#fab').addEventListener('click',()=>openChat());
+$('#sheet-x').addEventListener('click',closeChat);
+$('#scrim').addEventListener('click',closeChat);
+$('#send').addEventListener('click',()=>ask($('#chat-in').value));
+$('#mic').addEventListener('click',toggleMic);
+$('#chat-in').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask($('#chat-in').value);}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&CH.open)closeChat();});
+
+/* ---------- start ---------- */
+render();
+initCaps();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "maths": {
+    "ta": "கணிதம்",
+    "en": "Mathematics"
+  },
+  "science": {
+    "ta": "அறிவியல்",
+    "en": "Science"
+  },
+  "social": {
+    "ta": "சமூக அறிவியல்",
+    "en": "Social Science"
+  },
+  "english": {
+    "ta": "ஆங்கிலம்",
+    "en": "English"
+  },
+  "tamil": {
+    "ta": "தமிழ்",
+    "en": "Tamil"
+  },
+  "physics": {
+    "ta": "இயற்பியல்",
+    "en": "Physics"
+  },
+  "chemistry": {
+    "ta": "வேதியியல்",
+    "en": "Chemistry"
+  },
+  "biology": {
+    "ta": "உயிரியல்",
+    "en": "Biology"
+  },
+  "commerce": {
+    "ta": "வணிகவியல்",
+    "en": "Commerce"
+  },
+  "accountancy": {
+    "ta": "கணக்குப் பதிவியல்",
+    "en": "Accountancy"
+  },
+  "economics": {
+    "ta": "பொருளியல்",
+    "en": "Economics"
+  }
+}

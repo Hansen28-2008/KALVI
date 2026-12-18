@@ -1,0 +1,82 @@
+[
+  {
+    "id": "tailoring",
+    "ta": "தையல்",
+    "en": "Tailoring"
+  },
+  {
+    "id": "hair",
+    "ta": "முடி அலங்காரம்",
+    "en": "Hair styling"
+  },
+  {
+    "id": "makeup",
+    "ta": "ஒப்பனை",
+    "en": "Makeup"
+  },
+  {
+    "id": "cooking",
+    "ta": "சமையல்",
+    "en": "Cooking"
+  },
+  {
+    "id": "typing",
+    "ta": "தமிழ்/ஆங்கில தட்டச்சு",
+    "en": "Typing"
+  },
+  {
+    "id": "office",
+    "ta": "எம்எஸ் ஆபிஸ்",
+    "en": "MS Office"
+  },
+  {
+    "id": "tally",
+    "ta": "டேலி / கணக்கு",
+    "en": "Tally / accounts"
+  },
+  {
+    "id": "python",
+    "ta": "பைதான்",
+    "en": "Python"
+  },
+  {
+    "id": "english",
+    "ta": "பேசும் ஆங்கிலம்",
+    "en": "Spoken English"
+  },
+  {
+    "id": "customer",
+    "ta": "வாடிக்கையாளர் சேவை",
+    "en": "Customer service"
+  },
+  {
+    "id": "sales",
+    "ta": "கடை / விற்பனை",
+    "en": "Shop and sales"
+  },
+  {
+    "id": "driving",
+    "ta": "வாகனம் ஓட்டுதல்",
+    "en": "Driving"
+  },
+  {
+    "id": "teaching",
+    "ta": "பாடம் சொல்லித்தருதல்",
+    "en": "Teaching or tuition"
+  },
+  {
+    "id": "craft",
+    "ta": "கைவினைப் பொருட்கள்",
+    "en": "Handicrafts"
+  },
+  {
+    "id": "arts",
+    "ta": "நடனம் / இசை / கலை",
+    "en": "Dance, music, arts"
+  },
+  {
+    "id": "care",
+    "ta": "குழந்தை / முதியோர் பராமரிப்பு",
+    "en": "Child or elder care"
+  }
+]
